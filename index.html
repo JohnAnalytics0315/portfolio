@@ -1,1037 +1,300 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F3F5F1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324569F'/%3E%3Cpath d='M3 25C9 25 11 7 16 7S23 25 29 25' fill='none' stroke='%23F3F5F1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://johnanalytics0315.github.io/portfolio/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Arjohn M. Calig-onan, statistician">
-<meta property="og:description" content="Statistician and data & reporting specialist. Multivariate methods, survival analysis, time series and machine learning, explained plainly.">
-<meta property="og:url" content="https://johnanalytics0315.github.io/portfolio/">
-<meta property="og:image" content="https://johnanalytics0315.github.io/portfolio/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<title>Arjohn Calig-onan, statistician</title>
-<meta name="description" content="Arjohn M. Calig-onan, statistician and data & reporting specialist. Multivariate methods, survival analysis, time series, machine learning and research support.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>if(location.hash==='#still')document.documentElement.classList.add('still')</script>
-<style>
-  :root{
-    /* computation-pad paper, graphite, one ink-blue */
-    --paper:#F3F5F1; --paper2:#E9EEE6; --ink:#1E2328; --ink2:#3A4148; --muted:#5F6A66;
-    --rule:#B8C3B6; --hair:#D6DFD3; --accent:#24569F; --grey:#A4AEA8; --band:#E1E8DD; --grid:#DCE5D8; --grid2:#C9D7C3;
-    --ease:cubic-bezier(.2,.7,.1,1);
-    --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-in-out:cubic-bezier(0.77,0,0.175,1);
-    color-scheme:light;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:84px}
-  h1,h2,h3{text-wrap:balance}
-  p,dd,li{text-wrap:pretty}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  button,a{touch-action:manipulation}
-  .skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:600;font-size:14px}
-  .skip:focus{top:10px}
-  svg [tabindex]:focus-visible{outline:none}
-  svg [tabindex]:focus-visible circle:nth-child(2),svg [tabindex]:focus-visible rect{stroke:var(--accent)}
-  html,body{margin:0}
-  body{background:var(--paper);color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
-  .serif{font-family:'STIX Two Text',Georgia,serif}
-  .wrap{max-width:1440px;width:100%;padding-left:80px;padding-right:80px;margin:0 auto}
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
-  a{color:inherit;text-decoration:none}
-  .num{font-variant-numeric:tabular-nums lining-nums}
-  ::selection{background:var(--accent);color:var(--paper)}
-  .sym{font-family:'STIX Two Text',serif;font-style:italic;font-weight:400}
-
-  /* ---------- motion: text is static; only the data moves ---------- */
-  /* explanatory chart draw-ins: bars grow from their zero baseline, so scaleX(0) is the data, not a pop-in */
-  svg .grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .7s var(--ease-out)}
-  svg .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ease-out)}
-  svg .slide{transition:transform .6s var(--ease-in-out)}
-  svg .fade{opacity:0;transform:translateY(4px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
-  .in svg .grow{transform:scaleX(1)} .in svg .draw{stroke-dashoffset:0} .in svg .slide{transform:none!important} .in svg .fade{opacity:1;transform:none}
-  .still *,.still *::before,.still *::after{transition:none!important;animation:none!important}
-  /* reduced motion: gentler, not zero. Keep opacity and colour, drop movement */
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    svg .grow,svg .draw,svg .slide,svg .kc,svg .pp,nav a::after,.mail::after,td.go a span{transition:none!important}
-    svg .fade{transform:none!important;transition:opacity .2s ease!important}
-  }
-  /* press feedback on every button */
-  .ctrl button,.pbtn{transition:transform 160ms var(--ease-out),background-color .15s ease,border-color .15s ease,color .15s ease}
-  .ctrl button:active,.pbtn:active{transform:scale(0.97)}
-  @media (prefers-reduced-motion:reduce){.ctrl button:active,.pbtn:active{transform:none}}
-
-  /* strip + masthead */
-  .strip{border-bottom:1px solid var(--hair);font:400 11.5px/1 'Schibsted Grotesk',sans-serif;color:var(--muted);letter-spacing:.02em}
-  .strip .wrap{display:flex;justify-content:space-between;height:34px;align-items:center;gap:20px}
-  .dot{display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:8px;vertical-align:1px}
-  header{border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
-  .brand span{font:400 12.5px 'Schibsted Grotesk',sans-serif;color:var(--muted);margin-left:14px;letter-spacing:.02em}
-  nav{display:flex;gap:34px;font:500 12.5px 'Schibsted Grotesk',sans-serif;}
-  nav a{position:relative;padding:4px 0;white-space:nowrap}
-  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .2s var(--ease-out)}
-  nav a.on::after{transform:scaleX(1);transform-origin:left}
-  nav .ext{color:var(--muted)}
-
-  /* hero on engineering computation paper: fine grid, heavier line every 5 squares */
-  .paperband{background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;
-    -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
-  .hero{padding-top:76px;padding-bottom:84px}
-  .hero-l{grid-column:1 / span 7}
-  h1{font-family:'STIX Two Text',serif;font-weight:400;font-size:96px;line-height:.98;letter-spacing:-.028em;margin:0 0 32px}
-  .lead{font-family:'STIX Two Text',serif;font-size:24px;line-height:1.38;color:var(--ink2);max-width:620px;margin:0;}
-  .lead2{font-size:15.5px;color:var(--muted);max-width:580px;margin:18px 0 0}
-  .lead2 a{color:var(--ink);border-bottom:1px solid var(--accent)}
-
-  /* CLT figure */
-  .clt{grid-column:8 / span 5;align-self:start;margin:6px 0 0;background:var(--paper);border:1px solid var(--ink);padding:16px 18px 14px;box-shadow:6px 6px 0 var(--band)}
-  .clt .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .clt h3{margin:0;font:500 15px 'Schibsted Grotesk'}
-  .clt .top span{font:400 11.5px 'Schibsted Grotesk';color:var(--muted)}
-  .ctrl{display:flex;align-items:center;gap:6px;margin:12px 0 6px;font:400 12px 'Schibsted Grotesk';color:var(--muted)}
-  .ctrl button{font:500 12px 'Schibsted Grotesk';background:transparent;border:1px solid var(--rule);color:var(--ink);padding:4px 10px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color .15s ease,border-color .15s ease,color .15s ease}
-  @media (hover:hover) and (pointer:fine){.ctrl button:hover{border-color:var(--ink)}}
-  .ctrl button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .ctrl .sp{flex:1}
-  .ctrl .re{border-color:transparent;color:var(--accent);padding-right:0}
-  .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;font:400 12px 'Schibsted Grotesk';color:var(--muted);border-top:1px solid var(--hair);padding-top:9px;margin-top:4px}
-  .stats b{color:var(--ink);font-weight:500}
-  .stats .sym{font-size:15px;color:var(--ink)}
-  .clt .cap{font:400 11.5px/1.55 'Schibsted Grotesk';color:var(--muted);margin:10px 0 0}
-
-  /* spec row */
-  .specrow{display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;border-top:1.5px solid var(--ink);margin-top:0}
-  .specrow div{padding:12px 0 14px;border-bottom:1px solid var(--hair)}
-  .specrow dt{font:400 11px 'Schibsted Grotesk';color:var(--muted);margin-bottom:4px}
-  .specrow dd{margin:0;font-size:14.5px}
-
-  /* figure row */
-  .figrow{padding-top:84px;padding-bottom:116px}
-  .fig{grid-column:1 / span 8;border-top:1px solid var(--ink);padding-top:16px;margin:0}
-  .fighead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:16px}
-  .fighead h3{margin:0;font:500 16px 'Schibsted Grotesk';letter-spacing:-.005em}
-  .fighead span{font:400 12px 'Schibsted Grotesk';color:var(--muted);white-space:nowrap}
-  .caption{font:400 12px/1.6 'Schibsted Grotesk',sans-serif;color:var(--muted);margin:10px 0 0;max-width:700px}
-  .caption b{color:var(--ink);font-weight:500}
-  svg{display:block;width:100%;height:auto;overflow:visible}
-  svg text{font-family:'Schibsted Grotesk',sans-serif}
-  .facts{grid-column:9 / span 4;border-top:1px solid var(--ink);padding-top:16px}
-  .fact{padding:16px 0 18px;border-bottom:1px solid var(--hair)}
-  .fact .v{font-family:'STIX Two Text',serif;font-size:50px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
-  .fact .v i{font-style:italic;font-weight:300;color:var(--muted);font-size:34px;letter-spacing:0;margin-right:6px}
-  .fact .v sup{font:500 11px 'Schibsted Grotesk';color:var(--accent);vertical-align:top;margin-left:4px;position:relative;top:4px}
-  .fact .l{font-size:14px;color:var(--ink2);margin-top:8px}
-  .notes{font:400 11px/1.65 'Schibsted Grotesk';color:var(--muted);margin-top:14px}
-  .notes p{margin:0 0 3px}
-
-  /* sections, with an axis-tick rule */
-  section.wrap{padding-bottom:124px;scroll-margin-top:80px}
-  .shead{position:relative;display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:16px;margin-bottom:30px;gap:24px}
-  .shead::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;
-    background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100%) 0 0/calc(100%/4) 7px repeat-x,
-               repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100%) 0 0/calc(100%/40) 4px repeat-x}
-  .shead h2{font-family:'STIX Two Text',serif;font-weight:400;font-size:44px;letter-spacing:-.025em;margin:14px 0 0;line-height:1.02}
-  .shead .r{font:400 12.5px 'Schibsted Grotesk';color:var(--muted);white-space:nowrap}
-  .shead .r a{color:var(--ink);border-bottom:1px solid var(--accent)}
-
-  /* work table */
-  table{width:100%;border-collapse:collapse}
-  th{font:500 11px 'Schibsted Grotesk';color:var(--muted);text-align:left;padding:0 0 10px;border-bottom:1px solid var(--rule)}
-  td{padding:22px 0;border-bottom:1px solid var(--hair);vertical-align:middle;font-size:14.5px}
-  tbody tr{transition:background-color .15s ease}
-  @media (hover:hover) and (pointer:fine){tbody tr:hover{background:var(--paper2)}}
-  td.n{font:400 12.5px 'Schibsted Grotesk';color:var(--muted);width:48px;padding-left:4px}
-  td.g{width:104px}
-  td.g svg{width:76px}
-  td.s{color:var(--ink2);width:160px}
-  td.t{font-family:'STIX Two Text',serif;font-size:24px;letter-spacing:-.01em;line-height:1.2;padding-right:40px}
-  td.t small{display:block;font:400 13.5px/1.5 'Schibsted Grotesk';color:var(--muted);letter-spacing:0;margin-top:5px;max-width:540px}
-  td.k{font:400 12.5px/1.6 'Schibsted Grotesk';color:var(--ink2);width:180px}
-  td.o{font:500 14px 'Schibsted Grotesk';width:150px;text-align:right;padding-right:32px;color:var(--accent)}
-  td.o small{display:block;font:400 11px 'Schibsted Grotesk';color:var(--muted);margin-top:3px}
-  td.go{width:80px;font:500 12px 'Schibsted Grotesk';text-align:right;padding-right:4px}
-  td.go a span{display:inline-block;transition:transform .2s var(--ease-out)}
-  @media (hover:hover) and (pointer:fine){tbody tr:hover td.go a span{transform:translate(2px,-2px)}}
-
-  /* case study */
-  .case-text{grid-column:1 / span 4}
-  .case-text>div{margin-top:26px}
-  .case-text>div:first-child{margin-top:0}
-  .case-text h4{font:500 11.5px 'Schibsted Grotesk';color:var(--muted);margin:0 0 8px}
-  .case-text p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.6}
-  .case-text p em{font-family:'STIX Two Text',serif;font-size:18px;color:var(--ink)}
-  .formula{font-family:'STIX Two Text',serif;font-size:24px;text-align:center;padding:20px 0 18px;margin:28px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);color:var(--ink)}
-  .formula i{font-style:italic}
-  .formula small{display:block;font:400 11.5px 'Schibsted Grotesk';color:var(--muted);margin-top:8px}
-  .pull{font-family:'STIX Two Text',serif;font-style:italic;font-size:24px;line-height:1.27;letter-spacing:-.01em;border-left:2px solid var(--accent);padding-left:18px;margin:28px 0 0;color:var(--ink)}
-  .case-fig{grid-column:6 / span 7}
-  .case-fig .fighead{border-top:1px solid var(--ink);padding-top:16px}
-  .legend{display:flex;gap:22px;font:400 11.5px 'Schibsted Grotesk';color:var(--muted);margin:0 0 10px;flex-wrap:wrap}
-  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:7px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .chips span{font:400 12px 'Schibsted Grotesk';border:1px solid var(--rule);padding:5px 10px}
-  .chips span:first-child{border:0;padding-left:0;color:var(--muted)}
-  .illus{font:500 10.5px 'Schibsted Grotesk';color:var(--accent);border:1px solid var(--accent);padding:2px 6px;margin-left:8px;vertical-align:2px}
-
-  /* data dictionary */
-  .dict th:first-child{width:220px}
-  .dict td{padding:20px 0;vertical-align:top}
-  .dict .var{font:500 14px 'IBM Plex Mono',monospace;color:var(--ink)}
-  .dict .var::before{content:"$ ";color:var(--muted);font-weight:400}
-  .dict .type{font:400 12.5px/1.6 'Schibsted Grotesk';color:var(--muted);width:200px}
-  .dict .lv{font-family:'STIX Two Text',serif;font-size:25px;letter-spacing:-.012em;line-height:1.3;padding-right:32px}
-  .dict .lv span{transition:color .15s ease}
-  @media (hover:hover) and (pointer:fine){.dict .lv span:hover{color:var(--accent)}}
-  .dict .lv em{font-style:normal;color:var(--rule);margin:0 .28em}
-  .dict .use{font-size:14px;color:var(--ink2);width:300px;line-height:1.55}
-  .dict .use small{display:block;font:400 11.5px 'Schibsted Grotesk';color:var(--muted);margin-top:4px}
-
-  /* method */
-  .method{display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px}
-  .method div{border-top:1px solid var(--rule);padding-top:16px}
-  .method .i{display:flex;justify-content:space-between;align-items:baseline;font:400 12px 'Schibsted Grotesk';color:var(--muted)}
-  .method .i .sym{font-size:40px;line-height:1;color:var(--accent)}
-  .method h3{font-family:'STIX Two Text',serif;font-weight:400;font-size:25px;letter-spacing:-.015em;line-height:1.15;margin:14px 0 10px}
-  .method p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.6}
-
-  /* multivariate plates */
-  .mv-intro{margin:-6px 0 44px}
-  .mv-intro p{grid-column:1 / span 7;margin:0;font-family:'STIX Two Text',serif;font-size:23px;line-height:1.4;color:var(--ink2);}
-  .mv-intro .note{grid-column:9 / span 4;font:400 12px/1.65 'Schibsted Grotesk';color:var(--muted);border-left:1px solid var(--rule);padding-left:16px;align-self:end}
-  .mv-intro .note b{color:var(--accent);font-weight:500}
-  .plates{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;row-gap:64px}
-  .plate{margin:0;border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
-  .plate .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .plate .ph span{font:400 11.5px 'Schibsted Grotesk';color:var(--muted);white-space:nowrap}
-  .plate h3{margin:0;font-family:'STIX Two Text',serif;font-weight:400;font-size:28px;letter-spacing:-.018em;line-height:1.1}
-  .plate .q{font-size:14px;color:var(--ink2);margin:8px 0 14px;line-height:1.5;min-height:42px}
-  .plate .box{position:relative;border:1px solid var(--hair);background:var(--paper);padding:12px 12px 8px;transition:border-color .15s ease}
-  @media (hover:hover) and (pointer:fine){.plate:hover .box{border-color:var(--rule)}}
-  .pbtn{position:absolute;right:8px;top:8px;z-index:1;font:500 11.5px 'Schibsted Grotesk';background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:3px 8px;cursor:pointer;transition:transform 160ms var(--ease-out),border-color .15s ease}
-  @media (hover:hover) and (pointer:fine){.pbtn:hover{border-color:var(--ink)}}
-  .plate .eq{font-family:'STIX Two Text',serif;font-size:20px;text-align:center;padding:13px 0 12px;margin:0;border-bottom:1px solid var(--hair);color:var(--ink)}
-  .plate .eq i{font-style:italic}
-  .plate dl{margin:0}
-  .plate dl div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
-  .plate dt{font:400 11px/1.9 'Schibsted Grotesk';color:var(--muted)}
-  .plate dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5}
-  .plate dd.m{font:400 12.5px/1.6 'Schibsted Grotesk'}
-  svg .kp{transition:fill .2s ease,stroke .2s ease}
-  svg .kc{transition:transform .2s var(--ease-in-out)}
-  svg .res{transition:opacity .3s var(--ease-out)}
-  svg .fade.pp{transition:opacity .3s var(--ease-out),transform .5s var(--ease-in-out)}
-  svg .fade.kp{transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),fill .2s ease,stroke .2s ease}
-
-  /* ML & AI */
-  .mlfig{grid-column:1 / span 7;margin:0}
-  .mlfig .fighead{border-top:1px solid var(--ink);padding-top:16px}
-  #mlnote{font:400 12.5px/1.6 'Schibsted Grotesk';color:var(--ink2);margin:10px 0 0;min-height:42px;border-top:1px solid var(--hair);padding-top:10px}
-  #mlnote b{color:var(--ink);font-weight:500}
-  .rules{grid-column:9 / span 4;border-top:1px solid var(--ink);padding-top:16px;margin:0;list-style:none;padding-left:0;counter-reset:r}
-  .rules li{counter-increment:r;padding:14px 0 15px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:34px 1fr}
-  .rules li::before{content:counter(r,lower-roman)".";font:400 12px 'Schibsted Grotesk';color:var(--muted);padding-top:3px}
-  .rules h3{margin:0 0 4px;font-family:'STIX Two Text',serif;font-weight:400;font-size:21px;letter-spacing:-.01em;line-height:1.2}
-  .rules p{margin:0;font-size:14px;color:var(--ink2);line-height:1.55}
-  .reg{margin-top:72px}
-  .reg td{padding:18px 0;vertical-align:top}
-  .reg .fam{font-family:'STIX Two Text',serif;font-size:22px;letter-spacing:-.01em;line-height:1.2;width:250px;padding-right:24px}
-  .reg .fam small{display:block;font:400 11.5px 'Schibsted Grotesk';color:var(--muted);letter-spacing:0;margin-top:5px}
-  .reg .mods{font:400 13px/1.75 'Schibsted Grotesk';color:var(--ink);padding-right:32px}
-  .reg .mods b{font-weight:500;color:var(--accent)}
-  .reg .mods b::before{content:"● ";font-size:9px;vertical-align:2px}
-  .reg .for{font-size:14px;color:var(--ink2);width:360px;padding-right:28px;line-height:1.55}
-  .reg .where{font:400 12px/1.6 'Schibsted Grotesk';color:var(--muted);width:150px;text-align:right;padding-right:4px}
-  .reg .where a{color:var(--ink);border-bottom:1px solid var(--accent)}
-
-  /* footer */
-  footer{background:var(--ink);color:var(--paper);padding:80px 0 34px;position:relative;overflow:hidden}
-  footer .bell{position:absolute;right:-40px;bottom:110px;width:760px;opacity:.13;pointer-events:none}
-  footer .big{font-family:'STIX Two Text',serif;font-weight:300;font-size:84px;line-height:.98;letter-spacing:-.035em;margin:18px 0 0}
-  footer .big em{font-style:italic}
-  .mail{display:inline-block;margin-top:34px;font:400 26px 'Schibsted Grotesk';padding-bottom:4px;letter-spacing:-.01em;position:relative}
-  .mail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform-origin:left;transition:transform .2s var(--ease-out)}
-  @media (hover:hover) and (pointer:fine){.mail:hover::after{transform:scaleX(.15)}}
-  footer .cols{grid-column:9 / span 4;align-self:end;font-size:14.5px;position:relative}
-  footer .cols dl{margin:0}
-  footer .cols div{display:grid;grid-template-columns:90px 1fr;padding:9px 0;border-bottom:1px solid #363C40}
-  footer .cols dt{font:400 11.5px/1.9 'Schibsted Grotesk';color:#9AA39C;}
-  footer .cols dd{margin:0}
-  @media (hover:hover) and (pointer:fine){footer .cols a:hover{color:var(--accent)}}
-  footer .k{color:#9AA39C}
-  .colophon{display:flex;justify-content:space-between;border-top:1px solid #363C40;margin-top:72px;padding-top:16px;font:400 11.5px 'Schibsted Grotesk';color:#8C958F;gap:20px;position:relative}
-
-  /* ---------- mid screens ---------- */
-  @media (max-width:1300px){
-    .wrap{padding-left:40px;padding-right:40px}
-    nav{gap:22px}
-    .brand span{display:none}
-    h1{font-size:clamp(64px,7.4vw,104px)}
-    .fig{grid-column:1 / span 12}
-    .facts{grid-column:1 / span 12;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;margin-top:40px}
-    .facts>.kicker,.facts>.notes{grid-column:1 / -1}
-    td.g{display:none}
-    .hero-l{grid-column:1 / span 6}
-    .clt{grid-column:7 / span 6}
-    .plates{grid-template-columns:repeat(2,1fr)}
-    .mv-intro p{grid-column:1 / span 8}
-    .mv-intro .note{grid-column:9 / span 4}
-    .mlfig{grid-column:1 / span 12}
-    .rules{grid-column:1 / span 12;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:40px}
-  }
-  .ctrl>span,.ctrl button{white-space:nowrap}
-  /* ---------- small screens ---------- */
-  @media (max-width:1000px){
-    .wrap{padding-left:20px;padding-right:20px}
-    .grid{display:block}
-    .facts{display:block}
-    .strip .wrap span:last-child{display:none}
-    nav{gap:16px} nav .hide-s{display:none}
-    .hero{padding-top:44px;padding-bottom:48px}
-    h1{font-size:clamp(52px,13vw,96px)}
-    .lead{font-size:21px}
-    .clt{margin-top:36px;box-shadow:4px 4px 0 var(--band)}
-    .stats{grid-template-columns:1fr 1fr;row-gap:4px}
-    .specrow{grid-template-columns:1fr 1fr}
-    .shead{flex-direction:column;gap:6px}
-    .shead h2{font-size:34px}
-    section.wrap{padding-bottom:80px}
-    thead{display:none}
-    tbody tr{display:grid;grid-template-columns:40px 1fr;padding:18px 0;border-bottom:1px solid var(--hair)}
-    td{border:0;padding:0}
-    td.n{grid-row:span 4}
-    td.s,td.k,td.o,td.go{width:auto;text-align:left;padding:6px 0 0}
-    td.t{padding-right:0}
-    .dict tbody tr{grid-template-columns:1fr}
-    .dict td{padding:4px 0}
-    .dict .type,.dict .use{width:auto}
-    .case-fig{margin-top:40px}
-    .method{grid-template-columns:1fr 1fr;row-gap:32px}
-    .plates{grid-template-columns:1fr;row-gap:48px}
-    .plate .q{min-height:0}
-    .mv-intro p{font-size:20px}
-    .mv-intro .note{margin-top:18px}
-    .rules{display:block}
-    .reg{margin-top:48px}
-    .mlscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    #mlmap{min-width:600px}
-    .reg tbody tr{grid-template-columns:1fr}
-    .reg td{padding:3px 0}
-    .reg .fam,.reg .for,.reg .where{width:auto;text-align:left;padding-right:0}
-    .reg .fam{padding-bottom:4px}
-  }
-  @media (max-width:560px){
-    nav .ext{display:none}
-    .brand{font-size:15.5px}
-    .ctrl{flex-wrap:wrap;row-gap:8px}
-    .ctrl .sp{flex-basis:100%;height:0}
-    .ctrl .re{padding-left:0}
-    footer .big{font-size:52px}
-    footer .bell{width:420px}
-    .mail{font-size:18px}
-    footer .cols{margin-top:40px}
-    .colophon{flex-direction:column}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Arjohn M. Calig-onan’s portfolio in applied statistics, machine learning, and forecasting. Explore the projects, research case study, and modelling methods.">
+  <title>Arjohn M. Calig-onan | Portfolio</title>
+  <link rel="icon" href="media/mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="strip"><div class="wrap">
-  <span><span class="dot"></span>Now: Data &amp; Reporting Specialist at Focal Point Care</span>
-  <span>Philippines, GMT+8. Updated 29 Nov 2026</span>
-</div></div>
-
-<header><div class="wrap">
-  <a class="brand" href="#top" translate="no">Arjohn M. Calig-onan<span>Statistics &amp; reporting</span></a>
-  <nav>
-    <a href="#work">Work</a><a class="hide-s" href="#case">Case study</a><a class="hide-s" href="#methods">Multivariate</a><a class="hide-s" href="#ml">ML &amp; AI</a><a class="hide-s" href="#tools">Toolkit</a><a href="#contact">Contact</a>
-    <a class="ext" href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</div></header>
-
-<main id="main">
-<div class="paperband" id="top">
-  <div class="wrap hero">
-    <div class="grid">
-      <div class="hero-l">
-        <h1>Good numbers, plainly told.</h1>
-        <p class="lead" data-r style="--d:350">I’m a statistician and data &amp; reporting specialist at Focal Point Care. Researchers bring me their data and their question. I run the analysis, check the assumptions, and explain what the results actually say, including what they don’t.</p>
-        <p class="lead2" data-r style="--d:480">Outside work I publish complete, reproducible analyses on <a href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">GitHub</a>: survival models, climate forecasting, customer analytics and quantitative finance.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="#top" aria-label="Arjohn Calig-onan, home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Arjohn Calig-onan</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#case">Research</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <span class="reading-progress" aria-hidden="true"></span>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-video-section>
+      <div class="hero-film" aria-hidden="true">
+        <video class="hero-video" muted loop playsinline preload="none" poster="media/portrait-poster.webp">
+          <source src="media/portrait-loop.mp4" type="video/mp4">
+        </video>
       </div>
-      <figure class="clt" data-r style="--d:250">
-        <div class="top"><h3>The central limit theorem, live</h3><span>Fig. 1</span></div>
-        <div class="ctrl"><span>average of <span class="sym" style="font-size:15px;color:var(--ink)">k</span> =</span>
-          <button data-k="1">1</button><button data-k="2">2</button><button data-k="5">5</button><button data-k="12">12</button>
-          <span class="sp"></span><button class="re" id="resample">Resample ↻</button></div>
-        <svg id="clt" viewBox="0 0 520 290" role="img" aria-label="Histogram of sample means converging to a normal curve"></svg>
-        <div class="stats num">
-          <span><span class="sym">n</span> = <b id="sN">0</b></span>
-          <span><span class="sym">x̄</span> = <b id="sM">–</b></span>
-          <span><span class="sym">s</span> = <b id="sS">–</b></span>
-          <span><span class="sym">σ</span><sub>theory</sub> = <b id="sT">–</b></span>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="wrap hero-shell">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter"><span class="red-mark" aria-hidden="true"></span> AI / Machine learning / Statistics</p>
+          <h1 id="hero-title" class="hero-enter">Find the signal.<br><em>Quantify the<br class="hero-break"> uncertainty.</em></h1>
+          <p class="hero-intro hero-enter">I’m Arjohn M. Calig-onan. I use statistical modelling and machine learning to study health, climate, finance, and consumer behaviour.</p>
+          <div class="hero-actions hero-enter">
+            <a class="btn btn-primary" href="#work">Explore my work</a>
+            <a class="btn btn-ghost" href="#case">Read the case study</a>
+          </div>
         </div>
-        <p class="cap">Each bar counts averages of <i>k</i> random numbers between 0 and 1. With <i>k</i> = 1 the shape is flat. Average a dozen and the bell appears. Hover the bars to read them.</p>
-      </figure>
-    </div>
-  </div>
-</div>
-
-<div class="wrap">
-  <dl class="specrow" data-r>
-    <div><dt>Role</dt><dd>Data &amp; Reporting Specialist, Statistician</dd></div>
-    <div><dt>Now</dt><dd>Focal Point Care: analysis and interpretation for researchers</dd></div>
-    <div><dt>Focus</dt><dd>Multivariate methods, survival, time series, machine learning</dd></div>
-    <div><dt>Works in</dt><dd>R, Python, SAS, SPSS, SQL, Power BI &amp; 7 more</dd></div>
-  </dl>
-</div>
-
-<!-- FIGURE + FACTS -->
-<div class="wrap figrow">
-  <div class="grid">
-    <figure class="fig" data-r>
-      <div class="fighead"><h3>The simpler model won, twice</h3><span>Fig. 2, from two projects below</span></div>
-      <svg id="hero" viewBox="0 0 824 300" role="img" aria-label="Left: forecast error by model, SARIMA lowest. Right: cross-validated C-index, Cox and Weibull AFT tied above random survival forest."></svg>
-      <p class="caption"><b>Left:</b> 12-month temperature forecast error for Davao City, RMSE in °C (lower is better); dashed line is the seasonal naive baseline. <b>Right:</b> 5-fold cross-validated C-index for survival after heart attack, WHAS500, n = 500 (higher is better; whiskers ± as reported across folds).</p>
-    </figure>
-    <div class="facts">
-      <div class="fact" data-r style="--d:100"><div class="v num"><i>C =</i><span data-count="0.767" data-dec="3">0.767</span><sup>1</sup></div><div class="l">cross-validated concordance, predicting survival after a heart attack</div></div>
-      <div class="fact" data-r style="--d:200"><div class="v num"><i>ΔRMSE</i>−<span data-count="35" data-dec="0">35</span>%<sup>2</sup></div><div class="l">SARIMA against an LSTM, on Davao temperatures since 1981</div></div>
-      <div class="fact" data-r style="--d:300"><div class="v num"><i>n =</i><span data-count="1.07" data-dec="2">1.07</span>M<sup>3</sup></div><div class="l">retail transactions segmented and modelled for customer lifetime value</div></div>
-      <div class="notes" data-r style="--d:400">
-        <p>1. Cox PH, WHAS500, 0.7667 ± 0.0355.</p>
-        <p>2. RMSE 0.264 vs 0.404 °C, NASA POWER data.</p>
-        <p>3. UCI Online Retail II; CLV ridge R² = 0.593.</p>
+        <div class="hero-bottom">
+        </div>
+      </div>
+    </section>
+    <section class="wrap section work" id="work" aria-labelledby="work-title" data-work-deck>
+     <div class="work-pin">
+      <div class="work-side">
+        <div class="section-head observe">
+          <div>
+            <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Projects</p>
+            <h2 id="work-title">Selected work</h2>
+          </div>
+        </div>
+        <ol class="work-index" aria-label="Choose a project">
+          <li><button type="button" data-work-go="0"><span class="work-index-num">01</span><span>Heart attack survival</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="1"><span class="work-index-num">02</span><span>Davao temperature forecasts</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="2"><span class="work-index-num">03</span><span>Retail customer intelligence</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="3"><span class="work-index-num">04</span><span>Quantitative finance</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="4"><span class="work-index-num">05</span><span>Philippine typhoon forecasts</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+        </ol>
+        <div class="work-controls">
+          <button type="button" class="work-arrow" data-work-prev aria-label="Previous project">←</button>
+          <p class="work-count"><span data-work-current>01</span> / 05</p>
+          <button type="button" class="work-arrow" data-work-next aria-label="Next project">→</button>
+          <a class="text-link" href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">All repositories</a>
+        </div>
+      </div>
+      <div class="project-grid work-stage" role="region" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
+        <article class="work-card" id="project-1">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Survival modelling</span>
+            <canvas data-chart="survival" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Health research</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener">Predicting survival after a heart attack</a></h3>
+            <p>Kaplan–Meier and log-rank tests, Cox PH, Weibull AFT and a random survival forest on the WHAS500 cohort, plus a patient risk calculator.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, lifelines, Gradio</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener" aria-label="View code for Predicting survival after a heart attack">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-2">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Time-series forecasting</span>
+            <canvas data-chart="forecast" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Climate</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Climate-Time-Series-Analysis" target="_blank" rel="noopener">Forecasting Davao City temperatures, four ways</a></h3>
+            <p>SARIMA, VAR/VECM and an LSTM against a seasonal naive baseline, with Granger causality and cointegration tests on NASA POWER and NOAA climate indices.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, statsmodels, TensorFlow</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Climate-Time-Series-Analysis" target="_blank" rel="noopener" aria-label="View code for Forecasting Davao City temperatures, four ways">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-3">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Customer segmentation</span>
+            <canvas data-chart="clusters" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Marketing analytics</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis" target="_blank" rel="noopener">Customer intelligence for an online retailer</a></h3>
+            <p>RFM segmentation with k-means, cohort retention, an A/B test with Welch’s t and Cohen’s d, and ridge regression for lifetime value. The UCI Online Retail II dataset contains about 1.07 million transactions.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, scikit-learn, SciPy</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis" target="_blank" rel="noopener" aria-label="View code for Customer intelligence for an online retailer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-4">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Quantitative finance</span>
+            <canvas data-chart="finance" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Quantitative finance</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Quant-Project-Analysis" target="_blank" rel="noopener">Factor portfolios, pairs trading and volatility surfaces</a></h3>
+            <p>Three notebooks covering Fama–MacBeth with Newey–West errors, Engle–Granger and Johansen cointegration, and SVI and SABR fits on live SPY options.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, statsmodels, arch</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Quant-Project-Analysis" target="_blank" rel="noopener" aria-label="View code for Factor portfolios, pairs trading and volatility surfaces">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-5">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Typhoon forecasting</span>
+            <canvas data-chart="forecast" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Climate and disaster risk</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener">Philippine typhoon track, intensity and landfall forecasting</a></h3>
+            <p>A 25-year rolling-origin hindcast across 543 storms, combining ERA5 atmospheric context with Transformers, LSTM, XGBoost and ensemble forecasts for track, intensity and province strike probabilities.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, PyTorch, XGBoost, ERA5</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener" aria-label="View code for Philippine typhoon forecasting">View code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+     </div>
+    </section>
+    <section class="wrap content-section section-rule" id="case">
+  <div class="research-lead observe" data-video-section>
+    <video class="research-film" aria-hidden="true" muted loop playsinline preload="none" poster="media/inference-poster.webp">
+      <source src="media/inference-loop.mp4" type="video/mp4">
+    </video>
+    <div class="research-shade" aria-hidden="true"></div>
+    <div class="shead">
+      <div><p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Research case study</p><h2>Forecasting Philippine typhoons</h2></div>
+      <div class="research-actions">
+        <a class="text-link" href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener">Read the typhoon notebook</a>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- WORK -->
-<section class="wrap" id="work">
-  <div class="shead" data-r>
-    <div><h2>Four analyses, all reproducible</h2></div>
-    <div class="r">Code, data sources and notebooks: <a href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">All repositories ↗</a></div>
-  </div>
-  <table>
-    <thead><tr><th>No.</th><th>Method</th><th>Field</th><th>Project</th><th>Methods &amp; tools</th><th style="text-align:right;padding-right:32px">Headline result</th><th style="text-align:right">Repo</th></tr></thead>
-    <tbody>
-      <tr data-r><td class="n">01</td><td class="g"><svg class="glyph" data-g="surv" viewBox="0 0 76 40"></svg></td><td class="s">Health research</td><td class="t">Predicting survival after a heart attack<small>Kaplan–Meier and log-rank tests, Cox PH, Weibull AFT and a random survival forest on the WHAS500 cohort, plus a patient risk calculator.</small></td><td class="k">Python, lifelines, Gradio</td><td class="o num">C-index 0.767<small>5-fold CV</small></td><td class="go"><a href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener">View <span>↗</span></a></td></tr>
-      <tr data-r style="--d:80"><td class="n">02</td><td class="g"><svg class="glyph" data-g="ts" viewBox="0 0 76 40"></svg></td><td class="s">Climate</td><td class="t">Forecasting Davao City temperatures, four ways<small>SARIMA, VAR/VECM and an LSTM against a seasonal naive baseline, with Granger causality and cointegration tests on NASA POWER and NOAA climate indices.</small></td><td class="k">Python, statsmodels, TensorFlow</td><td class="o num">RMSE 0.264 °C<small>SARIMA, best of 4</small></td><td class="go"><a href="https://github.com/JohnAnalytics0315/Climate-Time-Series-Analysis" target="_blank" rel="noopener">View <span>↗</span></a></td></tr>
-      <tr data-r style="--d:160"><td class="n">03</td><td class="g"><svg class="glyph" data-g="clu" viewBox="0 0 76 40"></svg></td><td class="s">Marketing analytics</td><td class="t">Customer intelligence for an online retailer<small>RFM segmentation with k-means, cohort retention, an A/B test with Welch’s t and Cohen’s d, and lifetime value by ridge regression.</small></td><td class="k">Python, scikit-learn, SciPy</td><td class="o num">CLV R² 0.593<small>± 0.021, 5-fold</small></td><td class="go"><a href="https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis" target="_blank" rel="noopener">View <span>↗</span></a></td></tr>
-      <tr data-r style="--d:240"><td class="n">04</td><td class="g"><svg class="glyph" data-g="smile" viewBox="0 0 76 40"></svg></td><td class="s">Quantitative finance</td><td class="t">Factor portfolios, pairs trading and volatility surfaces<small>Fama–MacBeth with Newey–West errors, Engle–Granger and Johansen cointegration, SVI and SABR fits on live SPY options.</small></td><td class="k">Python, statsmodels, arch</td><td class="o num">3 notebooks<small>live market data</small></td><td class="go"><a href="https://github.com/JohnAnalytics0315/Quant-Project-Analysis" target="_blank" rel="noopener">View <span>↗</span></a></td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- CASE STUDY -->
-<section class="wrap" id="case">
-  <div class="shead" data-r>
-    <div><h2>Survival after a heart attack</h2></div>
-    <div class="r">Project 01, WHAS500 data: <a href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener">Read the notebook ↗</a></div>
   </div>
   <div class="grid">
     <div class="case-text">
-      <div data-r><h4>The question</h4>
-      <p>Given what is known when a patient is admitted with a heart attack, how likely are they to survive 30 days? A year? Five years?</p></div>
-      <div data-r style="--d:80"><h4>What I did</h4>
-      <p>Kaplan–Meier curves and log-rank tests by subgroup, then three models compared on cross-validated concordance and Integrated Brier Score. I checked proportional hazards with Schoenfeld residuals before trusting the Cox model.</p></div>
-      <div class="formula" data-r style="--d:140"><i>h</i>(<i>t</i> | <i>x</i>) = <i>h</i><sub>0</sub>(<i>t</i>) · exp(<i>β</i>ᵀ<i>x</i>)<small>Cox proportional hazards, the primary model</small></div>
-      <div data-r style="--d:200"><h4>What it shows</h4>
-      <p>Cox and Weibull AFT tie at 0.767. The survival forest looked better in-sample than it was: <em>0.773 fell to 0.710</em> once it had to predict patients it hadn’t seen.</p></div>
-      <blockquote class="pull" data-r style="--d:260">Length of stay was left out of the calculator. It isn’t known at admission, so using it would have been a leak.</blockquote>
+      <div data-r><h3>The question</h3>
+      <p>Can atmospheric context improve deep-learning forecasts of typhoon track, intensity, rapid intensification and Philippine province strike probability?</p></div>
+      <div data-r style="--d:80"><h3>What I did</h3>
+      <p>I tested a multi-task Transformer with ERA5 against CLIPER, SHIPS-type regression, XGBoost, LSTM and a consensus forecast across 25 rolling-origin years.</p></div>
+      <div class="formula" data-r style="--d:140"><i>P</i>(strike | <i>x</i>, <i>t</i>) = <i>σ</i>(<i>f</i><sub>θ</sub>(<i>x</i>, ERA5))<small>Probabilistic 24, 48 and 72-hour province forecast</small></div>
+      <blockquote class="pull" data-r style="--d:260">ERA5 reduced 72-hour track error and produced physically consistent responses across every tested atmospheric variable.</blockquote>
     </div>
     <div class="case-fig">
-      <figure style="margin:0" data-r>
-        <div class="fighead"><h3>Concordance: in-sample vs cross-validated</h3><span>Fig. 3</span></div>
-        <div class="legend"><span><i style="background:var(--grey)"></i>In-sample</span><span><i style="background:var(--accent)"></i>5-fold cross-validated</span></div>
-        <svg id="dumb" viewBox="0 0 680 200" role="img" aria-label="Cox 0.784 to 0.767, Weibull AFT 0.785 to 0.767, random survival forest 0.773 to 0.710"></svg>
-      </figure>
-      <figure style="margin:44px 0 0" data-r>
-        <div class="fighead"><h3>Why survival data needs its own methods<span class="illus">Illustration</span></h3><span>Fig. 4</span></div>
-        <svg id="cohort" viewBox="0 0 680 64" role="img" aria-label="Cohort: 215 deaths, 43 percent; 285 censored, 57 percent"></svg>
-        <svg id="swim" viewBox="0 0 680 334" role="img" aria-label="Schematic swimmer plot: patient timelines ending in a death or censoring"></svg>
-        <p class="caption">Top: the real WHAS500 cohort (follow-up 1 to 2,358 days, median 632). Below: a sketch of how those records look. More than half the patients were still alive when follow-up ended. Dropping them, or treating them as deaths, would bias every estimate. Survival models use the time they <i>were</i> observed.</p>
-        <div class="chips"><span>Calculator outputs <i>S</i>(<i>t</i>) at</span><span>30 days</span><span>90 days</span><span>1 year</span><span>3 years</span><span>5 years</span></div>
+      <figure data-r>
+        <div class="fighead"><h3>25-year out-of-sample hindcast<span class="illus">Case study</span></h3></div>
+        <div class="forecast-chart" tabindex="0" role="img" aria-label="Track error forecast chart comparing consensus, ERA5 Transformer and CLIPER at 24, 48 and 72 hours">
+          <svg id="forecastGraph" viewBox="0 0 680 300" role="img" aria-label="Track forecast error comparison"></svg>
+        </div>
+        <div class="case-slideshow" data-case-slideshow tabindex="0" role="region" aria-label="Typhoon research key findings">
+          <div class="case-slide-track">
+            <article class="case-slide"><p class="eyebrow">Objective 01</p><strong>8,496 forecasts</strong><p>543 storms across five test blocks from 2000 to 2024.</p></article>
+            <article class="case-slide"><p class="eyebrow">Model 02</p><strong>ERA5 + Transformer</strong><p>Storm history and atmospheric context combined in a probabilistic multi-task model.</p></article>
+            <article class="case-slide"><p class="eyebrow">Result 03</p><strong>7 of 8 targets</strong><p>Track, intensity, strike and landfall targets were met; rapid intensification remained the one miss.</p></article>
+            <article class="case-slide"><p class="eyebrow">Finding 04</p><strong>0.978 strike AUC</strong><p>The 72-hour province strike model achieved strong separation, with 0.964 landfall AUC.</p></article>
+          </div>
+          <div class="case-slide-controls">
+            <button type="button" data-slide-prev aria-label="Previous finding">←</button>
+            <div class="case-slide-dots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span></div>
+            <button type="button" data-slide-next aria-label="Next finding">→</button>
+          </div>
+        </div>
+        <p class="caption">The pooled 2000–2024 test set contains 8,496 forecasts from 543 storms. The ERA5 Transformer met 7 of 8 fixed targets; rapid intensification remained the hardest task.</p>
       </figure>
     </div>
   </div>
 </section>
-
-<!-- MULTIVARIATE -->
-<section class="wrap" id="methods">
-  <div class="shead" data-r>
-    <div><h2>When one variable isn’t the whole story</h2></div>
-    <div class="r">Six plates, simulated data computed live</div>
+<section class="services-section section-rule" id="services">
+ <div class="services-pin">
+  <div class="wrap services-head" data-r>
+    <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Services</p>
+    <h2>Turn evidence into decisions.</h2>
   </div>
-  <div class="grid mv-intro">
-    <p data-r>Most research data has many measured things at once: survey items, lab values, outcomes that move together. These are the methods I use most often to find structure in that data, test it, and report it without overstating it.</p>
-    <div class="note" data-r style="--d:120"><b>Note.</b> The figures on this page are generated in your browser from simulated data, so you see how each method works. They aren’t client results. Every statistic shown is computed from the points drawn.</div>
+  <div class="services-rail">
+  <div class="services-gallery" data-services-gallery tabindex="0" role="region" aria-label="Services gallery">
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Research design</p>
+        <h3>Quantitative research</h3>
+        <p class="service-equation"><i>H</i><sub>1</sub> → <i>θ</i> → <i>P</i>(<i>H</i><sub>1</sub> | <i>data</i>)</p>
+        <p>Clear hypotheses, defensible estimands, and analysis plans built around the question that matters.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Study planning</p>
+        <h3>Sampling methods</h3>
+        <p class="service-equation"><i>n</i> = <i>Z</i><sup>2</sup><i>pq</i> / <i>E</i><sup>2</sup></p>
+        <p>Probability and non-probability sampling, sample size planning, weighting, and survey measurement.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Statistical modelling</p>
+        <h3>Advanced analysis</h3>
+        <p class="service-equation"><i>y</i> = <i>Xβ</i> + <i>ε</i>, <i>ε</i> ~ <i>N</i>(0, <i>σ</i><sup>2</sup><i>I</i>)</p>
+        <p>Regression, time series, survival analysis, causal inference, model validation, and uncertainty reporting.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Pattern discovery</p>
+        <h3>Multivariate analysis</h3>
+        <p class="service-equation"><i>Σ</i> = <i>VΛV</i><sup>ᵀ</sup></p>
+        <p>PCA, factor analysis, clustering, SEM, discriminant analysis, and dimensionality reduction.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Predictive systems</p>
+        <h3>Machine learning &amp; AI</h3>
+        <p class="service-equation"><i>f</i><sub>θ</sub>(<i>x</i>) → <i>ŷ</i>, <i>θ</i> = argmin <i>L</i>(<i>θ</i>)</p>
+        <p>Interpretable ML, ensemble models, forecasting, text analysis, and responsible AI for real decisions.</p>
+      </div>
+    </article>
   </div>
-  <div class="plates">
-    <figure class="plate" data-r>
-      <div class="ph"><h3>Factor analysis</h3><span>Plate I</span></div>
-      <p class="q">Which survey items measure the same underlying thing?</p>
-      <div class="box"><svg id="pFA" viewBox="0 0 360 230" role="img" aria-label="Factor loading matrix: four items load on Access, four on Rapport"></svg></div>
-      <p class="eq"><i>x</i> = <i>Λf</i> + <i>ε</i></p>
-      <dl>
-        <div><dt>Use when</dt><dd>A questionnaire has many items and you need to know which ones belong together before scoring them.</dd></div>
-        <div><dt>Report</dt><dd>KMO, Bartlett’s test, loadings, communalities, Cronbach’s α per factor; CFA to confirm.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R psych, SPSS, SAS PROC FACTOR</dd></div>
-      </dl>
-    </figure>
-    <figure class="plate" data-r style="--d:100">
-      <div class="ph"><h3>Principal components</h3><span>Plate II</span></div>
-      <p class="q">Can many correlated measures be summarised by a few?</p>
-      <div class="box"><button class="pbtn" id="pcaBtn">Project onto PC1</button><svg id="pPCA" viewBox="0 0 360 230" role="img" aria-label="Scatter of correlated points with the first two principal component axes"></svg></div>
-      <p class="eq"><i>Σ</i> = <i>V Λ V</i><sup>ᵀ</sup></p>
-      <dl>
-        <div><dt>Use when</dt><dd>Predictors are highly correlated, or you need a small number of indices from many measures.</dd></div>
-        <div><dt>Report</dt><dd>Eigenvalues, % of variance, scree plot, component loadings.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R prcomp, scikit-learn, MATLAB pca</dd></div>
-      </dl>
-    </figure>
-    <figure class="plate" data-r style="--d:200">
-      <div class="ph"><h3>Cluster analysis</h3><span>Plate III</span></div>
-      <p class="q">Are there natural groups when nothing is labelled?</p>
-      <div class="box"><button class="pbtn" id="kmBtn">Run again ↻</button><svg id="pKM" viewBox="0 0 360 230" role="img" aria-label="k-means clustering animating from random centroids to three groups"></svg></div>
-      <p class="eq">min <i>Σ<sub>k</sub> Σ<sub>i∈C<sub>k</sub></sub></i> <span style="letter-spacing:-.12em;margin-right:.12em">||</span><i>x<sub>i</sub></i> − <i>μ<sub>k</sub></i><span style="letter-spacing:-.12em;margin-right:.12em">||</span>²</p>
-      <dl>
-        <div><dt>Use when</dt><dd>Grouping patients, customers or sites with no outcome to predict. Also hierarchical (Ward) and Gaussian mixtures.</dd></div>
-        <div><dt>Report</dt><dd>Silhouette and elbow for <i>k</i>, cluster profiles, stability across random starts.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R cluster, scikit-learn, SPSS TwoStep</dd></div>
-      </dl>
-    </figure>
-    <figure class="plate" data-r>
-      <div class="ph"><h3>Structural equation modelling</h3><span>Plate IV</span></div>
-      <p class="q">Does the theory hold when the causes are latent?</p>
-      <div class="box"><svg id="pSEM" viewBox="0 0 360 230" role="img" aria-label="Path diagram: Access to Satisfaction 0.62, Satisfaction to Return intent 0.48, direct path 0.21"></svg></div>
-      <p class="eq"><i>η</i> = <i>Bη</i> + <i>Γξ</i> + <i>ζ</i></p>
-      <dl>
-        <div><dt>Use when</dt><dd>Several linked hypotheses, mediation, or outcomes that are themselves measured by many items.</dd></div>
-        <div><dt>Report</dt><dd>χ², CFI ≥ .95, RMSEA ≤ .06, SRMR ≤ .08; indirect effects with bootstrap CIs.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R lavaan, SPSS AMOS, SAS PROC CALIS</dd></div>
-      </dl>
-    </figure>
-    <figure class="plate" data-r style="--d:100">
-      <div class="ph"><h3>Logistic regression</h3><span>Plate V</span></div>
-      <p class="q">How does each factor change the odds of a yes/no outcome?</p>
-      <div class="box"><svg id="pLR" viewBox="0 0 360 230" role="img" aria-label="Fitted logistic curve over binary outcomes; hover to read predicted probability"></svg></div>
-      <p class="eq">logit <i>P</i>(<i>y</i> = 1) = <i>β</i><sub>0</sub> + <i>β</i><sub>1</sub><i>x</i></p>
-      <dl>
-        <div><dt>Use when</dt><dd>The outcome is binary (readmitted, recovered, responded). Multinomial and ordinal versions for more categories.</dd></div>
-        <div><dt>Report</dt><dd>Odds ratios with 95% CIs, AUC, calibration, Hosmer–Lemeshow.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R glm, SPSS, SAS PROC LOGISTIC, statsmodels</dd></div>
-      </dl>
-    </figure>
-    <figure class="plate" data-r style="--d:200">
-      <div class="ph"><h3>MANOVA &amp; LDA</h3><span>Plate VI</span></div>
-      <p class="q">Do groups differ on several outcomes at once, and which combination separates them?</p>
-      <div class="box"><svg id="pLDA" viewBox="0 0 360 230" role="img" aria-label="Two groups with 95 percent ellipses and a linear discriminant boundary"></svg></div>
-      <p class="eq"><i>Λ</i> = |<i>W</i>| / |<i>W</i> + <i>B</i>|</p>
-      <dl>
-        <div><dt>Use when</dt><dd>Comparing groups on correlated outcomes in one test, then finding the combination that separates them.</dd></div>
-        <div><dt>Report</dt><dd>Wilks’ Λ or Pillai’s trace, Box’s M, discriminant loadings, classification table.</dd></div>
-        <div><dt>Tools</dt><dd class="m">R MASS, SPSS GLM, SAS PROC DISCRIM</dd></div>
-      </dl>
-    </figure>
+  <div class="wrap services-progress" aria-hidden="true"><span></span></div>
   </div>
+ </div>
 </section>
 
-<!-- ML & AI -->
-<section class="wrap" id="ml">
-  <div class="shead" data-r>
-    <div><h2>Flexible models, held to the same standard</h2></div>
-    <div class="r"><span style="color:var(--accent)">●</span> used in the published projects above</div>
-  </div>
-  <div class="grid">
-    <figure class="mlfig" data-r>
-      <div class="fighead"><h3>The trade-off every model makes<span class="illus">Schematic</span></h3><span>Fig. 5</span></div>
-      <div class="mlscroll"><svg id="mlmap" viewBox="0 0 680 350" role="img" aria-label="Models placed from interpretable and rigid (lasso, logistic regression) to flexible and opaque (gradient boosting, neural networks, large language models)"></svg></div>
-      <p id="mlnote" aria-live="polite">Hover a model. Moving right buys flexibility and costs explanation, so I only move right when the simpler model has been beaten on held-out data.</p>
-    </figure>
-    <ol class="rules">
-      <li data-r><div><h3>Split before looking</h3><p>Hold-out data and k-fold cross-validation. Nothing is tuned on the test fold.</p></div></li>
-      <li data-r style="--d:80"><div><h3>Beat a simple baseline</h3><p>Logistic regression or a naive forecast first. In project 02 the LSTM lost to SARIMA, and the write-up says so.</p></div></li>
-      <li data-r style="--d:160"><div><h3>Calibration, not just accuracy</h3><p>If the model says 20% risk, about 20% of those patients should have the event.</p></div></li>
-      <li data-r style="--d:240"><div><h3>No leakage</h3><p>Anything known only after the outcome stays out, like length of stay in project 01.</p></div></li>
-      <li data-r style="--d:320"><div><h3>Explain what it learned</h3><p>SHAP values, permutation importance and partial dependence, translated for the researcher.</p></div></li>
-    </ol>
-  </div>
-  <table class="reg">
-    <thead><tr><th>Family</th><th>Models</th><th>Good for</th><th style="text-align:right">In my work</th></tr></thead>
-    <tbody>
-      <tr data-r><td class="fam">Regularised regression<small>supervised, tabular</small></td><td class="mods"><b>Ridge</b>, Lasso, Elastic net</td><td class="for">Many correlated predictors; shrinks coefficients so the model generalises.</td><td class="where"><a href="#work">Project 03</a> CLV</td></tr>
-      <tr data-r style="--d:60"><td class="fam">Tree ensembles<small>supervised, tabular</small></td><td class="mods"><b>Random survival forest</b>, Random forest, Gradient boosting (XGBoost, LightGBM)</td><td class="for">Non-linear effects and interactions without specifying them in advance.</td><td class="where"><a href="#case">Project 01</a> survival</td></tr>
-      <tr data-r style="--d:120"><td class="fam">Kernel &amp; distance<small>supervised</small></td><td class="mods">Support vector machines, k-nearest neighbours, Naive Bayes</td><td class="for">Classification with small-to-medium samples and clear class boundaries.</td><td class="where">–</td></tr>
-      <tr data-r style="--d:180"><td class="fam">Unsupervised learning<small>no outcome variable</small></td><td class="mods"><b>k-means</b>, Hierarchical (Ward), Gaussian mixtures, DBSCAN, t-SNE / UMAP</td><td class="for">Segments, anomalies and structure in data with nothing to predict.</td><td class="where"><a href="#work">Project 03</a> RFM</td></tr>
-      <tr data-r style="--d:240"><td class="fam">Neural networks<small>deep learning</small></td><td class="mods"><b>LSTM</b>, Multilayer perceptron, CNN</td><td class="for">Long sequences, images, and very large samples. Benchmarked against a classical model every time.</td><td class="where"><a href="#work">Project 02</a> forecast</td></tr>
-      <tr data-r style="--d:300"><td class="fam">Language models &amp; AI<small>text, generative</small></td><td class="mods">Transformers (BERT), LLMs with retrieval (RAG), Topic models (LDA)</td><td class="for">Coding open-ended survey answers and classifying documents, checked against a human-coded sample with Cohen’s κ.</td><td class="where">–</td></tr>
-      <tr data-r style="--d:360"><td class="fam">Interpretation<small>any model</small></td><td class="mods">SHAP, Permutation importance, Partial dependence, Calibration curves</td><td class="for">Explaining what a model learned, and checking that its probabilities can be trusted.</td><td class="where">–</td></tr>
-    </tbody>
-  </table>
-</section>
 
-<!-- TOOLKIT AS DATA DICTIONARY -->
-<section class="wrap" id="tools">
-  <div class="shead" data-r>
-    <div><h2>Data dictionary: <span class="sym">me</span></h2></div>
-    <div class="r">5 variables, 0 missing values</div>
-  </div>
-  <table class="dict">
-    <thead><tr><th>Variable</th><th>Type</th><th>Levels</th><th>Used for</th></tr></thead>
-    <tbody>
-      <tr data-r><td class="var">stats_software</td><td class="type">categorical<br>5 levels</td><td class="lv"><span>R</span><em>/</em><span>Python</span><em>/</em><span>SAS</span><em>/</em><span>SPSS</span><em>/</em><span>MATLAB</span></td><td class="use">Modelling, inference, simulation<small>R and Python for most work; SAS and SPSS where the research team already uses them</small></td></tr>
-      <tr data-r style="--d:80"><td class="var">data_handling</td><td class="type">categorical<br>5 levels</td><td class="lv"><span>SQL</span><em>/</em><span>Excel</span><em>/</em><span>VBA</span><em>/</em><span>Office Scripts</span><em>/</em><span>Apps Script</span></td><td class="use">Extraction, cleaning, automation<small>Getting data out of where it lives and into shape</small></td></tr>
-      <tr data-r style="--d:160"><td class="var">reporting</td><td class="type">categorical<br>3 levels</td><td class="lv"><span>Power BI</span><em>/</em><span>Tableau</span><em>/</em><span>Looker</span></td><td class="use">Dashboards and recurring reports<small>For the people who read results every week</small></td></tr>
-      <tr data-r style="--d:240"><td class="var">methods</td><td class="type">multi-select<br>7 levels</td><td class="lv"><span>Multivariate</span><em>/</em><span>Survival</span><em>/</em><span>Time series</span><em>/</em><span>Inference</span><em>/</em><span>Regression</span><em>/</em><span>Machine learning</span><em>/</em><span>Econometrics</span></td><td class="use">Factor analysis, PCA, clustering, SEM, MANOVA, Cox, AFT, SARIMA, VECM, logistic and regularised regression, Fama–MacBeth</td></tr>
-      <tr data-r style="--d:320"><td class="var">model_libraries</td><td class="type">categorical<br>6 levels</td><td class="lv"><span>lavaan</span><em>/</em><span>psych</span><em>/</em><span>scikit-learn</span><em>/</em><span>XGBoost</span><em>/</em><span>TensorFlow</span><em>/</em><span>lifelines</span></td><td class="use">SEM, factor models, machine learning<small>R for latent-variable models; Python for prediction</small></td></tr>
-    </tbody>
-  </table>
+<section class="wrap content-section section-rule" id="tools">
+  <div class="shead"><h2>Toolkit</h2></div>
+  <dl class="toolkit">
+    <div><dt>Statistical software</dt><dd class="tool-list">R, Python, SAS, SPSS, MATLAB</dd><dd>Modelling, inference, simulation</dd></div>
+    <div><dt>Data and automation</dt><dd class="tool-list">SQL, Excel, VBA, Office Scripts, Apps Script</dd><dd>Extraction, cleaning, automation</dd></div>
+    <div><dt>Reporting</dt><dd class="tool-list">Power BI, Tableau, Looker</dd><dd>Dashboards and recurring reports</dd></div>
+    <div><dt>Statistical methods</dt><dd class="tool-list">Survival, Time series, Inference, Regression, Machine learning, Econometrics</dd><dd>Cox, AFT, SARIMA, VECM, logistic and regularised regression, Fama–MacBeth</dd></div>
+    <div><dt>Model libraries</dt><dd class="tool-list">lavaan, psych, scikit-learn, XGBoost, TensorFlow, lifelines</dd><dd>SEM, factor models, machine learning</dd></div>
+  </dl>
 </section>
-
 <!-- METHOD -->
-<section class="wrap">
+<section class="wrap content-section section-rule" id="practice">
   <div class="shead" data-r>
-    <div><h2>Four habits I don’t skip</h2></div>
-    <div class="r">With researchers and reporting teams</div>
+    <div><h2>How I work</h2></div>
+    
   </div>
   <div class="method">
-    <div data-r><span class="i">i.<span class="sym">H<sub style="font-size:.5em">0</sub></span></span><h3>Start from the question</h3><p>Before any test, the research question goes into one sentence, along with what result would change the conclusion.</p></div>
-    <div data-r style="--d:80"><span class="i">ii.<span class="sym">ε̂</span></span><h3>Check assumptions out loud</h3><p>Proportional hazards, stationarity, normality of residuals: tested and reported, not assumed. If one fails, the write-up says so.</p></div>
-    <div data-r style="--d:160"><span class="i">iii.<span class="sym">ŷ<sub style="font-size:.5em">0</sub></span></span><h3>Beat the baseline first</h3><p>Every model is compared with a simple one. In my Davao forecasts, the seasonal naive baseline beat the LSTM.</p></div>
-    <div data-r style="--d:240"><span class="i">iv.<span class="sym">[ , ]</span></span><h3>Explain it to whoever asked</h3><p>Effect sizes and intervals in plain language, with a clear line on what the result does not show.</p></div>
+    <div data-r><h3>Start from the question</h3><p>Before any test, the research question goes into one sentence, along with what result would change the conclusion.</p></div>
+    <div data-r style="--d:80"><h3>Check assumptions out loud</h3><p>Proportional hazards, stationarity, normality of residuals: tested and reported, not assumed. If one fails, the write-up says so.</p></div>
+    <div data-r style="--d:160"><h3>Beat the baseline first</h3><p>I compare each model with a simple baseline on held-out data.</p></div>
+    <div data-r style="--d:240"><h3>Explain it to whoever asked</h3><p>Effect sizes and intervals in plain language, with a clear line on what the result does not show.</p></div>
   </div>
 </section>
-
-</main>
-
-<footer id="contact">
-  <svg class="bell" viewBox="0 0 760 300" aria-hidden="true" id="bell"></svg>
-  <div class="wrap">
-    <div class="grid" style="position:relative">
-      <div style="grid-column:1 / span 8;--d:100" data-r>
-        <p class="big">Have data and a research question?</p>
-        <a class="mail" translate="no" href="mailto:arjohncaligonan@gmail.com">arjohncaligonan@gmail.com</a>
-        <p class="k" style="margin:18px 0 0;font-size:14.5px">Tell me the question, the sample size, and what you’ve tried. A short description of the data is enough to start.</p>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Contact</p>
+          <h2>Have a research question?</h2>
+          <a class="footer-email" href="mailto:arjohncaligonan@gmail.com">arjohncaligonan@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/calig-onan-arjohn-m-766b89302/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">GitHub</a>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
-      <div class="cols" data-r style="--d:200"><dl>
-        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/calig-onan-arjohn-m-766b89302/" target="_blank" rel="noopener">Arjohn M. Calig-onan ↗</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">@JohnAnalytics0315 ↗</a></dd></div>
-        <div><dt>Work</dt><dd>Focal Point Care</dd></div>
-        <div><dt>Hours</dt><dd>GMT+8</dd></div>
-      </dl></div>
+      <div class="footer-note"><span>© 2026 Arjohn M. Calig-onan</span><span>Philippines · GMT+8</span></div>
     </div>
-    <div class="colophon">
-      <span>© 2026 Arjohn M. Calig-onan</span>
-      <span>Set in STIX Two Text &amp; Schibsted Grotesk. Figs. 2–3 from published results; plates I–VI simulated in the browser.</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-const NS='http://www.w3.org/2000/svg', STILL=document.documentElement.classList.contains('still'), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function tx(p,x,y,s,o={}){const e=el('text',Object.assign({x,y,'font-size':11.5,fill:css('--muted')},o),p);e.textContent=s;return e}
-const ink=css('--ink'),ink2=css('--ink2'),mut=css('--muted'),hair=css('--hair'),acc=css('--accent'),grey=css('--grey'),paper=css('--paper');
-const delay=(e,ms)=>{e.style.transitionDelay=Math.round(ms*.45)+'ms';return e}; // stagger 120ms -> 54ms
-const fmt=n=>n.toLocaleString('en-US');
-
-/* ================= Fig 1: CLT simulation ================= */
-(function(){
-  const s=document.getElementById('clt'), NB=40, L=6,R=514,T=26,B=232, bw=1/NB, x=v=>L+(R-L)*v, pw=(R-L)/NB;
-  const gBars=el('g',{},s), bars=[];
-  for(let i=0;i<NB;i++)bars.push(el('rect',{x:x(i*bw)+0.75,width:pw-1.5,y:B,height:0,fill:ink2},gBars));
-  const curve=el('path',{fill:'none',stroke:acc,'stroke-width':2,'stroke-dasharray':'5 4'},s);
-  el('line',{x1:L,x2:R,y1:B,y2:B,stroke:ink,'stroke-width':1.2},s);
-  [0,.25,.5,.75,1].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:B,y2:B+5,stroke:ink},s);tx(s,x(v),B+18,v===0?'0':v===1?'1':String(v).replace('0.','.'),{'text-anchor':'middle','font-size':10.5})});
-  // sigma ruler
-  const sig=el('g',{},s), ySig=B+40;
-  const lab=tx(s,R,T-12,'',{'text-anchor':'end',fill:ink,'font-size':11});
-  const legend=tx(s,L,T-12,'',{fill:acc,'font-size':10.5});
-  legend.textContent='- - normal, same μ and σ';
-  // hover
-  const hl=el('rect',{y:T,height:B-T,width:pw,fill:acc,opacity:0},s);
-  const hover=el('rect',{x:L,y:T,width:R-L,height:B-T,fill:'transparent',style:'cursor:crosshair'},s);
-
-  let k=1,n=0,bins=new Array(NB).fill(0),sum=0,sq=0,target=2400,auto=!STILL&&!RM,stage=0,raf=null,hov=-1;
-  const seq=[1,2,5,12];
-  const btns=[...document.querySelectorAll('.ctrl [data-k]')];
-  function reset(newK){k=newK;n=0;bins.fill(0);sum=0;sq=0;btns.forEach(b=>b.classList.toggle('on',+b.dataset.k===k));drawSigma()}
-  function add(m){for(let j=0;j<m;j++){let v=0;for(let i=0;i<k;i++)v+=Math.random();v/=k;bins[Math.min(NB-1,Math.floor(v*NB))]++;sum+=v;sq+=v*v;n++}}
-  function drawSigma(){
-    sig.innerHTML='';const mu=.5,sd=Math.sqrt(1/(12*k));
-    el('line',{x1:x(Math.max(0,mu-2*sd)),x2:x(Math.min(1,mu+2*sd)),y1:ySig,y2:ySig,stroke:mut},sig);
-    [[-2,'−2σ'],[-1,'−1σ'],[0,'μ'],[1,'+1σ'],[2,'+2σ']].forEach(([m,t])=>{const v=mu+m*sd;if(v<0||v>1)return;
-      el('line',{x1:x(v),x2:x(v),y1:ySig-4,y2:ySig+4,stroke:m?mut:acc,'stroke-width':m?1:2},sig);
-      tx(sig,x(v),ySig+16,t,{'text-anchor':'middle','font-size':10,fill:m?mut:acc,'font-family':'STIX Two Text','font-style':'italic','font-size':13})});
-    document.getElementById('sT').textContent=sd.toFixed(3);
-  }
-  function render(){
-    const mu=.5,sd=Math.sqrt(1/(12*k)),peak=1/(sd*Math.sqrt(2*Math.PI));
-    const exp=v=>n*bw*Math.exp(-((v-mu)**2)/(2*sd*sd))*peak;
-    const yMax=Math.max(...bins,exp(mu),1)*1.1, y=c=>B-(B-T)*c/yMax;
-    bins.forEach((c,i)=>{bars[i].setAttribute('y',y(c));bars[i].setAttribute('height',B-y(c));bars[i].setAttribute('fill',i===hov?acc:ink2)});
-    let d='';for(let v=0;v<=1.0001;v+=.005)d+=(d?'L':'M')+x(v).toFixed(1)+' '+y(exp(v)).toFixed(1);
-    curve.setAttribute('d',d);
-    const m=n?sum/n:0,sdv=n>1?Math.sqrt((sq-n*m*m)/(n-1)):0;
-    document.getElementById('sN').textContent=fmt(n);
-    document.getElementById('sM').textContent=n?m.toFixed(3):'–';
-    document.getElementById('sS').textContent=n>1?sdv.toFixed(3):'–';
-    lab.textContent=hov>=0?`[${(hov*bw).toFixed(3)}, ${((hov+1)*bw).toFixed(3)})  count ${fmt(bins[hov])}`:`k = ${k}`;
-  }
-  function tick(){
-    if(n<target){add(RM?target-n:Math.max(12,Math.round(n*0.06)));render();raf=requestAnimationFrame(tick)}
-    else{render();raf=null;if(auto&&stage<seq.length-1){setTimeout(()=>{if(!auto)return;stage++;reset(seq[stage]);start()},1300)}}
-  }
-  function start(){if(!raf)raf=requestAnimationFrame(tick)}
-  btns.forEach(b=>b.onclick=()=>{auto=false;reset(+b.dataset.k);start()});
-  document.getElementById('resample').onclick=()=>{auto=false;reset(k);start()};
-  hover.addEventListener('mousemove',e=>{const r=s.getBoundingClientRect(),vx=(e.clientX-r.left)*520/r.width;hov=Math.max(0,Math.min(NB-1,Math.floor((vx-L)/pw)));render()});
-  hover.addEventListener('mouseleave',()=>{hov=-1;render()});
-  if(STILL||RM){reset(12);add(target);render();return}
-  reset(1);
-  const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){start();o.disconnect()}},{threshold:.2});o.observe(s);
-})();
-
-/* ================= Fig 2: two panels of real results ================= */
-(function(){
-  const s=document.getElementById('hero');
-  const A={L:120,R:380,T:34}, rows=[['SARIMA',0.2638,1],['VECM',0.3313,0],['Seasonal naive',0.3682,2],['LSTM',0.4042,0]];
-  const xa=v=>A.L+(A.R-A.L)*v/0.45, rh=50;
-  tx(s,0,12,'Forecast error, RMSE (°C)',{fill:ink,'font-weight':500,'font-size':11});
-  [0,0.1,0.2,0.3,0.4].forEach(v=>{el('line',{x1:xa(v),x2:xa(v),y1:A.T-6,y2:A.T+rows.length*rh,stroke:hair},s);tx(s,xa(v),A.T+rows.length*rh+16,v.toFixed(1),{'text-anchor':'middle','font-size':10.5})});
-  rows.forEach(([n,v,k],i)=>{
-    const y=A.T+i*rh+12;
-    tx(s,0,y+15,n,{fill:k===1?ink:mut,'font-weight':k===1?500:400});
-    delay(el('rect',{x:A.L,y,width:xa(v)-A.L,height:22,fill:k===1?acc:(k===2?'none':grey),stroke:k===2?mut:'none','stroke-dasharray':k===2?'3 3':'',class:'grow'},s),200+i*120);
-    delay(tx(s,xa(v)+8,y+15,v.toFixed(3),{fill:k===1?acc:ink,'font-weight':k===1?500:400,class:'fade'}),900+i*120);
-  });
-  delay(el('line',{x1:xa(0.3682),x2:xa(0.3682),y1:A.T-8,y2:A.T+rows.length*rh+2,stroke:ink,'stroke-dasharray':'2 3',class:'fade'},s),1100);
-  delay(tx(s,xa(0.3682)+4,A.T-12,'baseline',{fill:ink,'font-size':10.5,class:'fade'}),1100);
-
-  const B={L:556,R:800,T:34}, mods=[['Cox PH',0.7667,0.0355,1],['Weibull AFT',0.7669,0.0378,1],['Survival forest',0.7099,0.0116,0]];
-  const xb=v=>B.L+(B.R-B.L)*(v-0.5)/(0.85-0.5), rb=66;
-  tx(s,440,12,'Discrimination, C-index',{fill:ink,'font-weight':500,'font-size':11});
-  [0.5,0.6,0.7,0.8].forEach(v=>{el('line',{x1:xb(v),x2:xb(v),y1:B.T-6,y2:B.T+mods.length*rb,stroke:v===0.5?ink:hair},s);tx(s,xb(v),B.T+mods.length*rb+16,v.toFixed(1),{'text-anchor':'middle','font-size':10.5})});
-  tx(s,xb(0.5)+4,B.T+mods.length*rb-6,'0.5 = coin flip',{'font-size':10});
-  mods.forEach(([n,v,sd,k],i)=>{
-    const y=B.T+i*rb+26, c=k?acc:grey;
-    tx(s,440,y+4,n,{fill:k?ink:mut,'font-weight':k?500:400});
-    delay(el('line',{x1:xb(v-sd),x2:xb(v+sd),y1:y,y2:y,stroke:c,'stroke-width':2,class:'grow'},s),700+i*120);
-    [v-sd,v+sd].forEach(e=>delay(el('line',{x1:xb(e),x2:xb(e),y1:y-6,y2:y+6,stroke:c,'stroke-width':1.5,class:'fade'},s),1100+i*120));
-    const d=el('circle',{cx:xb(v),cy:y,r:6,fill:c,stroke:paper,'stroke-width':2,class:'slide'},s);
-    d.style.transform=`translateX(${xb(0.5)-xb(v)}px)`;delay(d,200+i*120);
-    delay(tx(s,xb(v),y-12,v.toFixed(3),{'text-anchor':'middle',fill:k?acc:ink,'font-weight':k?500:400,class:'fade'}),1100+i*120);
-  });
-})();
-
-/* ================= Method glyphs (schematic) ================= */
-document.querySelectorAll('.glyph').forEach((s,gi)=>{
-  const g=s.dataset.g, base=gi*80+200;
-  el('line',{x1:2,x2:74,y1:36,y2:36,stroke:hair},s); el('line',{x1:2,x2:2,y1:2,y2:36,stroke:hair},s);
-  if(g==='surv'){
-    delay(el('path',{d:'M3 5 H14 V10 H23 V15 H31 V18 H42 V24 H55 V27 H73',fill:'none',stroke:ink,'stroke-width':1.6,pathLength:1,class:'draw'},s),base);
-    [[19,10],[37,18],[64,27]].forEach(([x,y])=>delay(el('line',{x1:x,x2:x,y1:y-3,y2:y+3,stroke:acc,'stroke-width':1.4,class:'fade'},s),base+900));
-  }else if(g==='ts'){
-    let d='';for(let x=3;x<=46;x++)d+=(d?'L':'M')+x+' '+(19-8*Math.sin((x-3)/43*Math.PI*3.4)).toFixed(1);
-    delay(el('path',{d,fill:'none',stroke:ink,'stroke-width':1.6,pathLength:1,class:'draw'},s),base);
-    let up='',lo='';for(let x=46;x<=73;x++){const c=19-8*Math.sin((x-3)/43*Math.PI*3.4),w=(x-46)*0.2;up+=(up?'L':'M')+x+' '+(c-w).toFixed(1);lo='L'+x+' '+(c+w).toFixed(1)+lo}
-    delay(el('path',{d:up+lo+'Z',fill:css('--accent'),opacity:.16,class:'fade'},s),base+900);
-    let f='';for(let x=46;x<=73;x++)f+=(f?'L':'M')+x+' '+(19-8*Math.sin((x-3)/43*Math.PI*3.4)).toFixed(1);
-    delay(el('path',{d:f,fill:'none',stroke:acc,'stroke-width':1.6,'stroke-dasharray':'3 2',class:'fade'},s),base+900);
-  }else if(g==='clu'){
-    const pts=[[14,10,0],[19,13,0],[12,15,0],[17,8,0],[21,9,0],[38,26,1],[42,29,1],[35,30,1],[44,24,1],[40,22,1],[60,12,2],[64,16,2],[58,17,2],[66,10,2],[62,8,2]];
-    pts.forEach(([x,y,c],i)=>delay(el('circle',{cx:x,cy:y,r:2.4,fill:c===0?ink:c===1?acc:'none',stroke:c===2?ink:'none','stroke-width':1.2,class:'fade'},s),base+i*40));
-  }else if(g==='smile'){
-    delay(el('path',{d:'M4 8 Q30 44 72 14',fill:'none',stroke:ink,'stroke-width':1.6,pathLength:1,class:'draw'},s),base);
-    [[8,12.5],[18,21],[28,25.5],[38,27],[48,25.5],[58,22],[68,16.5]].forEach(([x,y],i)=>delay(el('circle',{cx:x,cy:y+(i%2?1.5:-1.5),r:2,fill:acc,class:'fade'},s),base+600+i*60));
-  }
-});
-
-/* ================= Fig 3: dumbbell ================= */
-(function(){
-  const s=document.getElementById('dumb');
-  const L=150,R=640,T=20, x=v=>L+(R-L)*(v-0.68)/(0.80-0.68);
-  const d=[['Cox PH',0.7843,0.7667],['Weibull AFT',0.7848,0.7669],['Survival forest',0.7732,0.7099]];
-  [0.68,0.70,0.72,0.74,0.76,0.78,0.80].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:T-6,y2:T+3*52,stroke:hair},s);tx(s,x(v),T+3*52+16,v.toFixed(2),{'text-anchor':'middle','font-size':10.5})});
-  d.forEach(([n,a,b],i)=>{
-    const y=T+i*52+20, gap=a-b, big=gap>0.03;
-    tx(s,0,y+4,n,{fill:ink,'font-weight':big?500:400});
-    delay(el('line',{x1:x(a),x2:x(b),y1:y,y2:y,stroke:big?acc:mut,'stroke-width':2,pathLength:1,class:'draw'},s),300+i*150);
-    el('circle',{cx:x(a),cy:y,r:6,fill:grey},s);
-    const c=el('circle',{cx:x(b),cy:y,r:6,fill:acc,class:'slide'},s);c.style.transform=`translateX(${x(a)-x(b)}px)`;delay(c,300+i*150);
-    delay(tx(s,x(b)-12,y+4,'−'+gap.toFixed(3),{'text-anchor':'end',fill:big?acc:mut,'font-weight':big?500:400,class:'fade'}),1300+i*150);
-  });
-  delay(tx(s,x(0.7099)+14,T+2*52+40,'largest drop: overfit',{fill:acc,'font-size':10.5,class:'fade'}),1700);
-})();
-
-/* ================= Fig 4: cohort bar + swimmer sketch ================= */
-(function(){
-  const s=document.getElementById('cohort'), W=680, x=n=>W*n/500;
-  tx(s,0,12,'WHAS500: 215 died (43%)',{fill:ink,'font-weight':500,'font-size':11});
-  tx(s,W,12,'285 censored (57%)',{'text-anchor':'end','font-size':11});
-  delay(el('rect',{x:0,y:20,width:x(215),height:24,fill:ink,class:'grow'},s),150);
-  delay(el('rect',{x:x(215)+2,y:20,width:W-x(215)-2,height:24,fill:css('--band'),class:'grow'},s),400);
-
-  const w=document.getElementById('swim'), L=96,R=660,T=22, D=2400, xs=d=>L+(R-L)*d/D, rh=24;
-  const pts=[[2358,0],[2190,0],[1980,0],[1750,1],[1520,0],[1210,1],[930,0],[640,1],[420,0],[180,1],[60,1]];
-  [0,365,730,1095,1460,1825,2190].forEach((d,i)=>{el('line',{x1:xs(d),x2:xs(d),y1:T-6,y2:T+pts.length*rh,stroke:hair},w);tx(w,xs(d),T+pts.length*rh+16,i?i+'y':'0',{'text-anchor':'middle','font-size':10.5})});
-  tx(w,R,T+pts.length*rh+38,'time since admission →',{'text-anchor':'end','font-size':10.5});
-  pts.forEach(([d,e],i)=>{
-    const y=T+i*rh+6;
-    tx(w,0,y+4,'patient '+String.fromCharCode(65+i),{'font-size':10.5});
-    delay(el('line',{x1:xs(0),x2:xs(d),y1:y,y2:y,stroke:e?ink:grey,'stroke-width':2.5,pathLength:1,class:'draw'},w),200+i*90);
-    if(e){const g=el('g',{class:'fade'},w);delay(g,1200+i*90);el('path',{d:`M${xs(d)-5} ${y-5} L${xs(d)+5} ${y+5} M${xs(d)+5} ${y-5} L${xs(d)-5} ${y+5}`,stroke:acc,'stroke-width':2.2},g)}
-    else delay(el('circle',{cx:xs(d),cy:y,r:4.5,fill:paper,stroke:mut,'stroke-width':1.6,class:'fade'},w),1200+i*90);
-  });
-  const a=el('g',{class:'fade'},w);delay(a,2000);
-  el('path',{d:`M${xs(1750)+10} ${T+3*rh+6} H${xs(2080)}`,stroke:acc,fill:'none'},a);tx(a,xs(2090),T+3*rh+10,'× died',{fill:acc,'font-size':11});
-  el('path',{d:`M${xs(930)+10} ${T+6*rh+6} H${xs(1300)}`,stroke:mut,fill:'none'},a);tx(a,xs(1310),T+6*rh+10,'○ censored: alive when last seen',{'font-size':11});
-})();
-
-/* ================= footer bell curve ================= */
-(function(){
-  const s=document.getElementById('bell'),W=760,B=290,mu=380,sd=110,pk=250;
-  let d='';for(let x=0;x<=W;x+=4)d+=(d?'L':'M')+x+' '+(B-pk*Math.exp(-((x-mu)**2)/(2*sd*sd))).toFixed(1);
-  el('path',{d,fill:'none',stroke:css('--paper'),'stroke-width':1.5},s);
-  el('line',{x1:0,x2:W,y1:B,y2:B,stroke:css('--paper')},s);
-  [-3,-2,-1,0,1,2,3].forEach(m=>{const x=mu+m*sd;el('line',{x1:x,x2:x,y1:B,y2:B-pk*Math.exp(-(m*m)/2),stroke:css('--paper'),'stroke-dasharray':'2 4'},s);
-    tx(s,x,B+20,m?(m>0?'+':'−')+Math.abs(m)+'σ':'μ',{'text-anchor':'middle',fill:css('--paper'),'font-size':14})});
-})();
-
-/* ================= Multivariate plates: simulated, seeded, computed live ================= */
-function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function normal(r){return()=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}}
-function cov(p){const n=p.length,mx=p.reduce((s,q)=>s+q[0],0)/n,my=p.reduce((s,q)=>s+q[1],0)/n;let a=0,b=0,c=0;p.forEach(([x,y])=>{a+=(x-mx)**2;b+=(x-mx)*(y-my);c+=(y-my)**2});return{mx,my,a:a/(n-1),b:b/(n-1),c:c/(n-1),n}}
-function eig2(a,b,c){const d=Math.sqrt(((a-c)/2)**2+b*b),l1=(a+c)/2+d,l2=(a+c)/2-d;let v=Math.abs(b)>1e-12?[l1-c,b]:(a>=c?[1,0]:[0,1]);const h=Math.hypot(v[0],v[1]);v=[v[0]/h,v[1]/h];return{l1,l2,v1:v,v2:[-v[1],v[0]]}}
-const f2=v=>(v<0?'−':'')+Math.abs(v).toFixed(2).replace(/^0/,'');
-const SANS={style:"font-family:'Schibsted Grotesk',sans-serif"};
-function frame(s,L,R,T,B){el('line',{x1:L,x2:R,y1:B,y2:B,stroke:ink},s);el('line',{x1:L,x2:L,y1:T,y2:B,stroke:ink},s)}
-function dotk(p,x,y,k,r=3.3){return el('circle',{cx:x,cy:y,r,fill:k===0?ink2:k===1?acc:paper,stroke:k===2?ink2:paper,'stroke-width':k===2?1.3:.8},p)}
-function arrow(p,x1,y1,x2,y2,o={}){
-  const c=o.c||ink,d=o.d||0,h=o.h||6.5,a=Math.atan2(y2-y1,x2-x1);
-  delay(el('line',{x1,y1,x2:x2-Math.cos(a)*2,y2:y2-Math.sin(a)*2,stroke:c,'stroke-width':o.w||1.3,pathLength:1,class:'draw'},p),d);
-  delay(el('path',{d:`M${x2} ${y2}L${x2-h*Math.cos(a-.42)} ${y2-h*Math.sin(a-.42)}L${x2-h*Math.cos(a+.42)} ${y2-h*Math.sin(a+.42)}Z`,fill:c,class:'fade'},p),d+1700);
-}
-function onView(n,fn){if(STILL){fn();return}const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.35});o.observe(n)}
-const readout=(s,t)=>tx(s,0,224,t,{fill:ink,'font-size':10.5});
-
-/* Plate I: factor loadings */
-(function(){
-  const s=document.getElementById('pFA');
-  const items=['Wait time','Booking ease','Clinic hours','Travel distance','Explained clearly','Listened to me','Treated with respect','Would recommend'];
-  const Ld=[[.82,.10],[.76,.15],[.71,.05],[.64,.18],[.12,.84],[.08,.79],[.21,.73],[.34,.52]];
-  const cx=[126,198],cw=68,rh=22,T=22,hx=280,hw=52;
-  tx(s,0,12,'Item',{'font-size':10});
-  [['F1 Access',0],['F2 Rapport',1]].forEach(([t,j])=>tx(s,cx[j]+cw/2,12,t,{'text-anchor':'middle','font-size':10.5,fill:ink}));
-  tx(s,hx,12,'h²',{'font-size':10.5,fill:ink});
-  const hl=el('rect',{x:-4,width:368,height:rh,fill:'none',stroke:ink,'stroke-width':1,opacity:0},s);
-  let tot=0;
-  Ld.forEach(([a,b],i)=>{
-    const y=T+i*rh,h=a*a+b*b;tot+=h;
-    tx(s,0,y+15,items[i],Object.assign({fill:ink2,'font-size':11.5},SANS));
-    [a,b].forEach((v,j)=>{
-      const g=el('g',{class:'fade'},s);delay(g,150+i*70+j*90);
-      el('rect',{x:cx[j],y:y+1,width:cw,height:rh-2,fill:acc,'fill-opacity':(v*v*1.25).toFixed(3)},g);
-      tx(g,cx[j]+cw/2,y+15,f2(v),{'text-anchor':'middle','font-size':11,fill:v>=.6?paper:ink2,'font-weight':v>=.6?500:400});
-    });
-    delay(el('rect',{x:hx,y:y+7,width:hw*h,height:8,fill:grey,class:'grow'},s),400+i*70);
-    delay(tx(s,hx+hw*h+5,y+15,f2(h),{'font-size':10,class:'fade'}),900+i*70);
-    const hit=el('rect',{x:0,y,width:360,height:rh,fill:'transparent',tabindex:0,'aria-label':`${items[i]}: loading on Access ${f2(a)}, on Rapport ${f2(b)}`},s);
-    const on=()=>{hl.setAttribute('y',y);hl.setAttribute('opacity',1);ro.textContent=`${items[i]}; λ₁ ${f2(a)}; λ₂ ${f2(b)}; h² ${f2(h)}`},off=()=>{hl.setAttribute('opacity',0);ro.textContent=def};
-    ['mouseenter','focus'].forEach(ev=>hit.addEventListener(ev,on));['mouseleave','blur'].forEach(ev=>hit.addEventListener(ev,off));
-  });
-  el('line',{x1:0,x2:360,y1:T+8*rh+3,y2:T+8*rh+3,stroke:hair},s);
-  const def=`Varimax; 2 factors; ${(tot/8*100).toFixed(1)}% of variance`, ro=readout(s,def);
-})();
-
-/* Plate II: PCA, with projection onto PC1 */
-(function(){
-  const s=document.getElementById('pPCA'),r=rng(11),z=normal(r),K=29,ox=186,oy=100,L=8,R=352,T=6,B=198;
-  const th=25*Math.PI/180,P=[];
-  for(let i=0;i<80;i++){const a=z()*1.9,b=z()*.62;P.push([a*Math.cos(th)-b*Math.sin(th),a*Math.sin(th)+b*Math.cos(th)])}
-  const X=x=>ox+K*x,Y=y=>oy-K*y,C=cov(P),E=eig2(C.a,C.b,C.c),v=E.v1,w=E.v2,tot=E.l1+E.l2;
-  frame(s,L,R,T,B);
-  el('line',{x1:X(C.mx-v[0]*6),y1:Y(C.my-v[1]*6),x2:X(C.mx+v[0]*6),y2:Y(C.my+v[1]*6),stroke:hair,'stroke-dasharray':'3 3'},s);
-  const res=el('g',{class:'res',opacity:0},s), pts=[];
-  P.forEach(([x,y],i)=>{
-    const t=(x-C.mx)*v[0]+(y-C.my)*v[1],px=C.mx+t*v[0],py=C.my+t*v[1];
-    el('line',{x1:X(x),y1:Y(y),x2:X(px),y2:Y(py),stroke:acc,'stroke-width':.8},res);
-    const c=dotk(s,X(x),Y(y),0,3);c.classList.add('fade','pp');delay(c,100+i*8);pts.push([c,X(px)-X(x),Y(py)-Y(y)]);
-  });
-  const ar=el('g',{},s);
-  arrow(ar,X(C.mx),Y(C.my),X(C.mx+v[0]*2*Math.sqrt(E.l1)),Y(C.my+v[1]*2*Math.sqrt(E.l1)),{c:acc,w:2,d:900,h:8});
-  arrow(ar,X(C.mx),Y(C.my),X(C.mx+w[0]*2*Math.sqrt(E.l2)),Y(C.my+w[1]*2*Math.sqrt(E.l2)),{c:acc,w:2,d:1100,h:8});
-  const e1=[C.mx+v[0]*2*Math.sqrt(E.l1),C.my+v[1]*2*Math.sqrt(E.l1)],e2=[C.mx+w[0]*2*Math.sqrt(E.l2),C.my+w[1]*2*Math.sqrt(E.l2)];
-  delay(tx(s,X(e1[0])+6,Y(e1[1])-4,'PC1',{fill:acc,'font-weight':500,class:'fade'}),1700);
-  delay(tx(s,X(e2[0])-6,Y(e2[1])-6,'PC2',{fill:acc,'font-weight':500,'text-anchor':'end',class:'fade'}),1800);
-  const p1=(E.l1/tot*100).toFixed(1),p2=(E.l2/tot*100).toFixed(1);
-  const def=`PC1 ${p1}%; PC2 ${p2}% of variance; n = 80`,ro=readout(s,def);
-  let on=false;const btn=document.getElementById('pcaBtn');
-  btn.onclick=()=>{on=!on;pts.forEach(([c,dx,dy])=>c.style.transform=on?`translate(${dx}px,${dy}px)`:'');res.setAttribute('opacity',on?.55:0);
-    ro.textContent=on?`1 dimension kept; ${p1}% of variance retained`:def;btn.textContent=on?'Restore 2D':'Project onto PC1'};
-})();
-
-/* Plate III: k-means, animated Lloyd iterations */
-(function(){
-  const s=document.getElementById('pKM'),r=rng(5),z=normal(r),K=33.2,L=8,R=352,T=6,B=198,X=x=>L+K*x,Y=y=>B-K*y;
-  const P=[];[[2.1,3.9],[5.2,1.5],[8.1,4.0]].forEach(([mx,my])=>{for(let i=0;i<26;i++)P.push([mx+z()*.72,my+z()*.6])});
-  frame(s,L,R,T,B);
-  const dots=P.map(([x,y],i)=>{const c=el('circle',{cx:X(x),cy:Y(y),r:3.3,class:'kp fade'},s);c.style.fill=grey;c.style.stroke=paper;c.style.strokeWidth=.8;delay(c,i*6);return c});
-  const trails=[0,1,2].map(()=>el('path',{fill:'none',stroke:mut,'stroke-width':1,'stroke-dasharray':'2 2'},s));
-  const cents=[0,1,2].map(k=>{const g=el('g',{class:'kc'},s);el('path',{d:'M0 -8L8 0L0 8L-8 0Z',stroke:paper,'stroke-width':4},g);
-    el('path',{d:'M0 -8L8 0L0 8L-8 0Z',fill:k===0?ink2:k===1?acc:paper,stroke:k===2?ink2:ink,'stroke-width':k===2?2:1},g);g.style.opacity=0;return g});
-  const ro=readout(s,'k = 3; random start');
-  let C,A,it,timer,tr;
-  const sty=k=>[k===0?ink2:k===1?acc:paper,k===2?ink2:paper,k===2?1.4:.8];
-  function place(){cents.forEach((g,k)=>{g.style.opacity=1;g.style.transform=`translate(${X(C[k][0])}px,${Y(C[k][1])}px)`;tr[k].push(X(C[k][0]).toFixed(1)+' '+Y(C[k][1]).toFixed(1));trails[k].setAttribute('d','M'+tr[k].join('L'))})}
-  function assign(){let ch=false;P.forEach((p,i)=>{let b=0,bd=1e9;C.forEach((c,k)=>{const d=(p[0]-c[0])**2+(p[1]-c[1])**2;if(d<bd){bd=d;b=k}});if(A[i]!==b){A[i]=b;ch=true}});
-    dots.forEach((d,i)=>{const[f,st,sw]=sty(A[i]);d.style.fill=f;d.style.stroke=st;d.style.strokeWidth=sw});return ch}
-  function update(){C=C.map((c,k)=>{const m=P.filter((_,i)=>A[i]===k);return m.length?[m.reduce((s,p)=>s+p[0],0)/m.length,m.reduce((s,p)=>s+p[1],0)/m.length]:c})}
-  const wss=()=>P.reduce((s,p,i)=>s+(p[0]-C[A[i]][0])**2+(p[1]-C[A[i]][1])**2,0).toFixed(1);
-  function init(rand){clearTimeout(timer);A=new Array(P.length).fill(-1);it=0;tr=[[],[],[]];
-    const idx=[];while(idx.length<3){const j=Math.floor(rand()*P.length);if(!idx.includes(j))idx.push(j)}C=idx.map(j=>P[j].slice());
-    dots.forEach(d=>{d.style.fill=grey;d.style.stroke=paper;d.style.strokeWidth=.8});place();ro.textContent='k = 3; random start'}
-  function step(){const ch=assign();it++;ro.textContent=`iteration ${it}; within-cluster SS ${wss()}`;
-    timer=setTimeout(()=>{update();place();if(ch&&it<20)timer=setTimeout(step,200);else ro.textContent=`converged in ${it} iterations; within-cluster SS ${wss()}`},180)}
-  function sync(){while(assign()&&it<50){it++;update()}it++;place();ro.textContent=`converged in ${it} iterations; within-cluster SS ${wss()}`}
-  init(rng(23));
-  document.getElementById('kmBtn').onclick=()=>{init(Math.random);if(STILL||RM)sync();else timer=setTimeout(step,400)};
-  if(STILL||RM){sync();return}
-  onView(s,()=>{timer=setTimeout(step,400)});
-})();
-
-/* Plate IV: SEM path diagram */
-(function(){
-  const s=document.getElementById('pSEM'),cy=120,rx=47,ry=20;
-  const lat=[['Access',60,['x₁','x₂','x₃'],[.78,.81,.69]],['Satisfaction',180,['y₁','y₂','y₃'],[.84,.88,.76]],['Return intent',300,['y₄','y₅','y₆'],[.80,.74,.83]]];
-  lat.forEach(([n,x,ind,ld],i)=>{
-    ind.forEach((t,j)=>{const bx=x+(j-1)*32,g=el('g',{class:'fade'},s);delay(g,100+i*120+j*50);
-      el('rect',{x:bx-13,y:14,width:26,height:20,fill:paper,stroke:ink2},g);tx(g,bx,28,t,{'text-anchor':'middle','font-size':11,fill:ink,style:"font-family:'STIX Two Text',serif;font-style:italic"});
-      el('title',{},g).textContent=`${t} loading on ${n}: ${f2(ld[j])}`;
-      arrow(s,x+(j-1)*14,cy-ry-1,bx,35,{c:mut,w:1,d:300+i*120+j*50,h:5});
-    });
-    const g=el('g',{class:'fade'},s);delay(g,i*120);
-    el('ellipse',{cx:x,cy,rx,ry,fill:i?paper:css('--band'),stroke:ink,'stroke-width':1.3},g);
-    tx(g,x,cy+4,n,Object.assign({'text-anchor':'middle','font-size':11.5,fill:ink,'font-weight':500},SANS));
-  });
-  const lab=(x,y,t,c,d)=>{const g=el('g',{class:'fade'},s);delay(g,d);el('rect',{x:x-14,y:y-11,width:28,height:15,fill:paper},g);tx(g,x,y,t,{'text-anchor':'middle','font-size':11.5,fill:c,'font-weight':500})};
-  arrow(s,60+rx,cy,180-rx-1,cy,{c:acc,w:2,d:900});lab(120,cy-12,'.62',acc,1500);
-  arrow(s,180+rx,cy,300-rx-1,cy,{c:acc,w:2,d:1050});lab(240,cy-12,'.48',acc,1600);
-  const p=el('path',{d:`M64 ${cy+ry} Q180 ${cy+92} 296 ${cy+ry}`,fill:'none',stroke:ink2,'stroke-width':1.3,'stroke-dasharray':'1',pathLength:1,class:'draw'},s);delay(p,1200);
-  const a=Math.atan2(ry-92,296-180);delay(el('path',{d:`M296 ${cy+ry}L${296-6.5*Math.cos(a-.42)} ${cy+ry-6.5*Math.sin(a-.42)}L${296-6.5*Math.cos(a+.42)} ${cy+ry-6.5*Math.sin(a+.42)}Z`,fill:ink2,class:'fade'},s),2000);
-  lab(180,cy+60,'.21',ink2,1900);
-  delay(tx(s,180,cy+78,'direct',{'text-anchor':'middle','font-size':10,class:'fade'}),1900);
-  readout(s,'standardised; indirect .62 × .48 = .30; total .51');
-})();
-
-/* Plate V: logistic regression, fitted by IRLS */
-(function(){
-  const s=document.getElementById('pLR'),r=rng(7),L=30,R=352,T=14,B=176,X=x=>L+(R-L)*x/10,Y=p=>B-(B-T)*p;
-  const D=[];for(let i=0;i<80;i++){const x=r()*10,p=1/(1+Math.exp(-(-5+1.1*x)));D.push([x,r()<p?1:0,r()])}
-  let b0=0,b1=0,h00,h01,h11;
-  for(let k=0;k<30;k++){let g0=0,g1=0;h00=h01=h11=0;D.forEach(([x,y])=>{const p=1/(1+Math.exp(-(b0+b1*x))),w=p*(1-p);g0+=y-p;g1+=(y-p)*x;h00+=w;h01+=w*x;h11+=w*x*x});const det=h00*h11-h01*h01;b0+=(h11*g0-h01*g1)/det;b1+=(h00*g1-h01*g0)/det}
-  const se=Math.sqrt(h00/(h00*h11-h01*h01)),P=x=>1/(1+Math.exp(-(b0+b1*x)));
-  let con=0,pr=0;D.forEach(a=>{if(!a[1])return;D.forEach(b=>{if(b[1])return;pr++;const pa=P(a[0]),pb=P(b[0]);con+=pa>pb?1:pa===pb?.5:0})});
-  frame(s,L,R,T,B);
-  [0,.5,1].forEach(v=>{tx(s,L-6,Y(v)+4,v===.5?'.5':String(v),{'text-anchor':'end','font-size':10});if(v===.5)el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:hair,'stroke-dasharray':'3 3'},s)});
-  [0,2,4,6,8,10].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:B,y2:B+4,stroke:ink},s);tx(s,X(v),B+16,String(v),{'text-anchor':'middle','font-size':10})});
-  tx(s,R,B+30,'predictor x →',{'text-anchor':'end','font-size':10});
-  tx(s,L+4,T-4,'P(y = 1)',{'font-size':10});
-  D.forEach(([x,y,j],i)=>{const c=dotk(s,X(x),y?Y(1)+3+j*9:Y(0)-3-j*9,y?1:2,3);c.classList.add('fade');delay(c,i*7)});
-  let d='';for(let x=0;x<=10.001;x+=.1)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(P(x)).toFixed(1);
-  delay(el('path',{d,fill:'none',stroke:ink,'stroke-width':2,pathLength:1,class:'draw'},s),700);
-  const x50=-b0/b1;delay(el('line',{x1:X(x50),x2:X(x50),y1:Y(.5),y2:B,stroke:mut,'stroke-dasharray':'2 3',class:'fade'},s),1600);
-  const OR=Math.exp(b1),lo=Math.exp(b1-1.96*se),hi=Math.exp(b1+1.96*se);
-  const def=`OR per unit x ${OR.toFixed(2)} [95% CI ${lo.toFixed(2)}, ${hi.toFixed(2)}]; AUC ${f2(con/pr)}`,ro=readout(s,def);
-  const vl=el('line',{y1:T,y2:B,stroke:acc,opacity:0},s),pd=el('circle',{r:4.5,fill:acc,stroke:paper,'stroke-width':2,opacity:0},s);
-  const hit=el('rect',{x:L,y:T,width:R-L,height:B-T,fill:'transparent',style:'cursor:crosshair'},s);
-  hit.addEventListener('mousemove',e=>{const bb=s.getBoundingClientRect(),vx=(e.clientX-bb.left)*360/bb.width,x=Math.max(0,Math.min(10,(vx-L)/(R-L)*10)),p=P(x);
-    vl.setAttribute('x1',X(x));vl.setAttribute('x2',X(x));vl.setAttribute('opacity',.6);pd.setAttribute('cx',X(x));pd.setAttribute('cy',Y(p));pd.setAttribute('opacity',1);
-    ro.textContent=`x = ${x.toFixed(1)}; P̂ = ${f2(p)}; odds ${(p/(1-p)).toFixed(p<.1?3:2)} : 1`});
-  hit.addEventListener('mouseleave',()=>{vl.setAttribute('opacity',0);pd.setAttribute('opacity',0);ro.textContent=def});
-})();
-
-/* Plate VI: MANOVA + LDA */
-(function(){
-  const s=document.getElementById('pLDA'),r=rng(19),z=normal(r),K=33.2,L=8,R=352,T=6,B=198,X=x=>L+K*x,Y=y=>B-K*y,W=10,H=5.7;
-  const gen=(mx,my)=>{const o=[];for(let i=0;i<40;i++){const a=z(),b=z();o.push([mx+.95*a,my+.7*(.5*a+Math.sqrt(.75)*b)])}return o};
-  const G=[gen(3.7,2.2),gen(6.0,3.3)],S=G.map(cov);
-  frame(s,L,R,T,B);
-  G.forEach((g,k)=>g.forEach(([x,y],i)=>{const c=dotk(s,X(x),Y(y),k?1:2,3);c.classList.add('fade');delay(c,i*10+k*200)}));
-  const box=[];
-  S.forEach((c,k)=>{const E=eig2(c.a,c.b,c.c),q=Math.sqrt(5.991);let d='',bx=[1e9,-1e9,1e9,-1e9];
-    for(let t=0;t<=6.30;t+=.08){const u=q*Math.sqrt(E.l1)*Math.cos(t),v=q*Math.sqrt(E.l2)*Math.sin(t),px=X(c.mx+u*E.v1[0]+v*E.v2[0]),py=Y(c.my+u*E.v1[1]+v*E.v2[1]);
-      d+=(d?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);bx=[Math.min(bx[0],px),Math.max(bx[1],px),Math.min(bx[2],py),Math.max(bx[3],py)]}
-    box.push(bx);delay(el('path',{d:d+'Z',fill:'none',stroke:k?acc:ink2,'stroke-width':1.5,pathLength:1,class:'draw'},s),900+k*200)});
-  // pooled within, between
-  const n=[40,40],N=80,Wm=[0,1,2].map(j=>S.reduce((a,c,k)=>a+(n[k]-1)*[c.a,c.b,c.c][j],0));
-  const m=[(S[0].mx+S[1].mx)/2,(S[0].my+S[1].my)/2],Bm=[0,0,0];
-  S.forEach((c,k)=>{const dx=c.mx-m[0],dy=c.my-m[1];Bm[0]+=n[k]*dx*dx;Bm[1]+=n[k]*dx*dy;Bm[2]+=n[k]*dy*dy});
-  const det=q=>q[0]*q[2]-q[1]*q[1],lam=det(Wm)/det(Wm.map((v,j)=>v+Bm[j])),F=(1-lam)/lam*(N-3)/2;
-  const Sp=Wm.map(v=>v/(N-2)),dS=det(Sp),dm=[S[1].mx-S[0].mx,S[1].my-S[0].my],w=[(Sp[2]*dm[0]-Sp[1]*dm[1])/dS,(-Sp[1]*dm[0]+Sp[0]*dm[1])/dS],c0=w[0]*m[0]+w[1]*m[1];
-  let ok=0;G.forEach((g,k)=>g.forEach(([x,y])=>{if((w[0]*x+w[1]*y>c0)===(k===1))ok++}));
-  const dir=[-w[1],w[0]];let t0=-1e9,t1=1e9;[[0,W],[1,H]].forEach(([a,mx])=>{if(Math.abs(dir[a])<1e-9)return;let u=(0-m[a])/dir[a],v=(mx-m[a])/dir[a];if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v)});
-  delay(el('line',{x1:X(m[0]+dir[0]*t0),y1:Y(m[1]+dir[1]*t0),x2:X(m[0]+dir[0]*t1),y2:Y(m[1]+dir[1]*t1),stroke:ink,'stroke-width':1.3,'stroke-dasharray':'5 4',class:'fade'},s),1600);
-  delay(tx(s,Math.max(L+6,box[0][0]),box[0][2]-8,'Group A',{fill:ink,'font-weight':500,class:'fade'}),1400);
-  delay(tx(s,Math.min(R-2,box[1][1]+6),Y(S[1].my)+4,'Group B',{fill:acc,'font-weight':500,'text-anchor':box[1][1]+60>R?'end':'start',class:'fade'}),1400);
-  readout(s,`Wilks’ Λ = ${f2(lam)}; F(2, ${N-3}) = ${F.toFixed(1)}; LDA ${Math.round(ok/N*100)}% correct`);
-})();
-
-/* Fig 5: flexibility vs interpretability */
-(function(){
-  const s=document.getElementById('mlmap'),L=64,R=664,T=12,B=306,X=v=>L+(R-L)*v/10,Y=v=>B-(B-T)*v/10,note=document.getElementById('mlnote'),def=note.innerHTML;
-  el('rect',{x:L,y:T,width:R-L,height:B-T,fill:'none',stroke:hair},s);
-  arrow(s,L,B,R+6,B,{c:ink,w:1.2,d:0});arrow(s,L,B,L,T-6,{c:ink,w:1.2,d:0});
-  tx(s,R,B+22,'Flexibility: fits more complex patterns →',{'text-anchor':'end','font-size':11,fill:ink});
-  const yl=tx(s,0,0,'Interpretability: easier to explain →',{'text-anchor':'end','font-size':11,fill:ink});yl.setAttribute('transform',`translate(${L-12} ${T}) rotate(-90)`);
-  const M=[['Lasso, elastic net',.9,9.3,0,'Shrinks some coefficients to exactly zero: variable selection is built in.'],
-    ['Linear & logistic regression',1.9,8.5,0,'Every coefficient is a readable effect or odds ratio. Usually the baseline everything else must beat.'],
-    ['Ridge',1.2,7.5,1,'Shrinks correlated predictors together. Used for customer lifetime value in project 03.'],
-    ['Cox PH',3.1,7.7,1,'Hazard ratios clinicians can read. Primary model in project 01.'],
-    ['Decision tree',3.8,6.5,0,'A flowchart of splits. Easy to explain, unstable on its own.'],
-    ['GAM',4.8,5.6,0,'Smooth non-linear effects, still one readable curve per variable.'],
-    ['k-NN',5.5,4.7,0,'Predicts from the most similar past cases.'],
-    ['SVM',6.3,3.8,0,'The widest margin between classes; kernels let it bend.'],
-    ['Random forest / survival forest',6.9,2.9,1,'Hundreds of trees averaged. Random survival forest in project 01, and it overfit.'],
-    ['Gradient boosting',7.8,2.1,0,'XGBoost, LightGBM. Often the strongest learner on tabular data.'],
-    ['Neural nets (MLP, LSTM)',8.7,1.3,1,'Layers of learned features. LSTM forecaster in project 02, beaten by SARIMA.'],
-    ['Transformers & LLMs',9.6,.55,0,'Language tasks: coding open-ended answers, summarising, classifying text.']];
-  M.forEach(([n,fx,iy,u,t],i)=>{
-    const x=X(fx),y=Y(iy),g=el('g',{class:'fade',style:'cursor:default',tabindex:0,'aria-label':n+(u?' (used in published work)':'')+': '+t},s),left=fx>6.5;delay(g,200+i*90);
-    el('circle',{cx:x,cy:y,r:16,fill:'transparent'},g);
-    const c=el('circle',{cx:x,cy:y,r:u?6:5,fill:u?acc:paper,stroke:u?paper:ink,'stroke-width':u?2:1.4},g);
-    const lb=tx(g,left?x-12:x+12,y+4,n,Object.assign({'text-anchor':left?'end':'start','font-size':12.5,fill:ink},SANS));
-    const on=()=>{c.setAttribute('r',8);lb.setAttribute('font-weight',600);note.innerHTML=`<b>${n.replace('&','&amp;')}.</b> ${t}`},off=()=>{c.setAttribute('r',u?6:5);lb.removeAttribute('font-weight');note.innerHTML=def};
-    ['mouseenter','focus'].forEach(ev=>g.addEventListener(ev,on));['mouseleave','blur'].forEach(ev=>g.addEventListener(ev,off));
-  });
-  const band=el('path',{d:`M${X(.4)} ${Y(9.9)} C ${X(3)} ${Y(8.6)}, ${X(7)} ${Y(3)}, ${X(9.95)} ${Y(.1)}`,fill:'none',stroke:acc,'stroke-width':26,'stroke-opacity':.07,'stroke-linecap':'round','pointer-events':'none'});
-  s.insertBefore(band,s.firstChild);
-})();
-
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(en=>{
-  if(!en.isIntersecting)return;
-  const e=en.target;e.classList.add('in');io.unobserve(e);
-}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('[data-r]').forEach(e=>{if(STILL)e.classList.add('in');else io.observe(e)});
-
-/* nav: current section */
-const links=[...document.querySelectorAll('nav a[href^="#"]')];
-const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['top','work','case','methods','ml','tools','contact'].forEach(id=>{const n=document.getElementById(id);if(n)so.observe(n)});
-</script>
+  </footer>
 </body>
 </html>
