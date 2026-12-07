@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Arjohn M. Calig-onan’s portfolio in applied statistics, machine learning, and forecasting. Explore the projects, research case study, and modelling methods.">
+  <title>Arjohn M. Calig-onan | Portfolio</title>
+  <link rel="icon" href="mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="futuristic.css">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <script>
+    (function () {
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('fx-booted')) {
+          document.documentElement.classList.add('fx-booting');
+        }
+      } catch (error) { /* storage can be blocked; skip the intro */ }
+    })();
+  </script>
+  <script defer src="portfolio.js"></script>
+  <script defer src="transitions.js"></script>
+  <script type="module" src="scene3d.js"></script>
+</head>
+<body>
+  <div class="fx-boot" aria-hidden="true">
+    <div class="fx-boot-panel fx-boot-top"></div>
+    <div class="fx-boot-panel fx-boot-bottom"></div>
+    <div class="fx-boot-core">
+      <span class="brand-icon"><i></i><i></i><i></i></span>
+      <p class="fx-boot-name">Arjohn Calig-onan</p>
+      <div class="fx-boot-bar"><span data-boot-bar></span></div>
+      <p class="fx-boot-meta"><span data-boot-status>Initializing</span><span><span data-boot-pct>000</span>%</span></p>
+    </div>
+  </div>
+  <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="fx-veil" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="#top" aria-label="Arjohn Calig-onan, home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Arjohn Calig-onan</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#case">Research</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <span class="reading-progress" aria-hidden="true"></span>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-video-section data-fx-code="00" data-fx-name="Home" data-fx-shape="0">
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="wrap hero-shell">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter"><span class="red-mark" aria-hidden="true"></span> AI / Machine learning / Statistics</p>
+          <h1 id="hero-title" class="hero-enter">Find the signal.<br><em>Quantify the<br class="hero-break"> uncertainty.</em></h1>
+          <p class="hero-intro hero-enter">I’m Arjohn M. Calig-onan. I use statistical modelling and machine learning to study health, climate, finance, and consumer behaviour.</p>
+          <div class="hero-actions hero-enter">
+            <a class="btn btn-primary" href="#work">Explore my work</a>
+            <a class="btn btn-ghost" href="#case">Read the case study</a>
+          </div>
+        </div>
+        <figure class="hero-holo" aria-hidden="true" data-holo>
+          <div class="holo-body">
+            <div class="holo-screen">
+              <video class="hero-video" muted loop playsinline preload="none" poster="portrait-poster.webp">
+                <source src="portrait-loop.mp4" type="video/mp4">
+              </video>
+              <span class="holo-scan"></span>
+              <span class="holo-glare"></span>
+            </div>
+            <i class="holo-corner"></i><i class="holo-corner"></i><i class="holo-corner"></i><i class="holo-corner"></i>
+            <figcaption class="holo-meta holo-meta-top"><span>Subject // A.M. Calig-onan</span><span class="holo-live">Signal</span></figcaption>
+            <p class="holo-meta holo-meta-bottom"><span>Statistics · ML · Forecasting</span><span>PH · GMT+8</span></p>
+          </div>
+        </figure>
+        <div class="hero-bottom" aria-hidden="true">
+          <span class="hud-scroll"><i></i>Scroll to explore</span>
+          <span class="hud-coords">Philippines · GMT+8</span>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section work" id="work" aria-labelledby="work-title" data-work-deck data-fx-code="01" data-fx-name="Selected work" data-fx-shape="1">
+     <div class="work-pin">
+      <div class="work-side">
+        <div class="section-head observe">
+          <div>
+            <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Projects</p>
+            <h2 id="work-title">Selected work</h2>
+          </div>
+        </div>
+        <ol class="work-index" aria-label="Choose a project">
+          <li><button type="button" data-work-go="0"><span class="work-index-num">01</span><span>Heart attack survival</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="1"><span class="work-index-num">02</span><span>Davao temperature forecasts</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="2"><span class="work-index-num">03</span><span>Retail customer intelligence</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="3"><span class="work-index-num">04</span><span>Quantitative finance</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-work-go="4"><span class="work-index-num">05</span><span>Philippine typhoon forecasts</span><span class="work-index-bar" aria-hidden="true"></span></button></li>
+        </ol>
+        <div class="work-controls">
+          <button type="button" class="work-arrow" data-work-prev aria-label="Previous project">←</button>
+          <p class="work-count"><span data-work-current>01</span> / 05</p>
+          <button type="button" class="work-arrow" data-work-next aria-label="Next project">→</button>
+          <a class="text-link" href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">All repositories</a>
+        </div>
+      </div>
+      <div class="project-grid work-stage" role="region" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
+        <article class="work-card" id="project-1">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Survival modelling</span>
+            <canvas data-chart="survival" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Health research</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener">Predicting survival after a heart attack</a></h3>
+            <p>Kaplan–Meier and log-rank tests, Cox PH, Weibull AFT and a random survival forest on the WHAS500 cohort, plus a patient risk calculator.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, lifelines, Gradio</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Heart-Attack-Patient-Survival-Prediction-Using-the-WHAS500-Dataset" target="_blank" rel="noopener" aria-label="View code for Predicting survival after a heart attack">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-2">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Time-series forecasting</span>
+            <canvas data-chart="forecast" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Climate</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Climate-Time-Series-Analysis" target="_blank" rel="noopener">Forecasting Davao City temperatures, four ways</a></h3>
+            <p>SARIMA, VAR/VECM and an LSTM against a seasonal naive baseline, with Granger causality and cointegration tests on NASA POWER and NOAA climate indices.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, statsmodels, TensorFlow</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Climate-Time-Series-Analysis" target="_blank" rel="noopener" aria-label="View code for Forecasting Davao City temperatures, four ways">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-3">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Customer segmentation</span>
+            <canvas data-chart="clusters" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Marketing analytics</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis" target="_blank" rel="noopener">Customer intelligence for an online retailer</a></h3>
+            <p>RFM segmentation with k-means, cohort retention, an A/B test with Welch’s t and Cohen’s d, and ridge regression for lifetime value. The UCI Online Retail II dataset contains about 1.07 million transactions.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, scikit-learn, SciPy</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis" target="_blank" rel="noopener" aria-label="View code for Customer intelligence for an online retailer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-4">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Quantitative finance</span>
+            <canvas data-chart="finance" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Quantitative finance</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/Quant-Project-Analysis" target="_blank" rel="noopener">Factor portfolios, pairs trading and volatility surfaces</a></h3>
+            <p>Three notebooks covering Fama–MacBeth with Newey–West errors, Engle–Granger and Johansen cointegration, and SVI and SABR fits on live SPY options.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, statsmodels, arch</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/Quant-Project-Analysis" target="_blank" rel="noopener" aria-label="View code for Factor portfolios, pairs trading and volatility surfaces">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="project-5">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-art-label">Typhoon forecasting</span>
+            <canvas data-chart="forecast" width="612" height="210"></canvas>
+          </div>
+          <div class="work-content">
+            <p class="eyebrow card-domain">Climate and disaster risk</p>
+            <h3><a href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener">Philippine typhoon track, intensity and landfall forecasting</a></h3>
+            <p>A 25-year rolling-origin hindcast across 543 storms, combining ERA5 atmospheric context with Transformers, LSTM, XGBoost and ensemble forecasts for track, intensity and province strike probabilities.</p>
+            <div class="work-card-footer">
+              <span class="work-tools">Python, PyTorch, XGBoost, ERA5</span>
+              <a class="text-link" href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener" aria-label="View code for Philippine typhoon forecasting">View code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+     </div>
+    </section>
+    <section class="wrap content-section section-rule" id="case" data-fx-code="02" data-fx-name="Research" data-fx-shape="2">
+  <div class="research-lead observe" data-video-section>
+    <video class="research-film" aria-hidden="true" muted loop playsinline preload="none" poster="inference-poster.webp">
+      <source src="inference-loop.mp4" type="video/mp4">
+    </video>
+    <div class="research-shade" aria-hidden="true"></div>
+    <div class="shead">
+      <div><p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Research case study</p><h2>Forecasting Philippine typhoons</h2></div>
+      <div class="research-actions">
+        <a class="text-link" href="https://github.com/JohnAnalytics0315/typhoon-forecast-philippines" target="_blank" rel="noopener">Read the typhoon notebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="case-text">
+      <div data-r><h3>The question</h3>
+      <p>Can atmospheric context improve deep-learning forecasts of typhoon track, intensity, rapid intensification and Philippine province strike probability?</p></div>
+      <div data-r style="--d:80"><h3>What I did</h3>
+      <p>I tested a multi-task Transformer with ERA5 against CLIPER, SHIPS-type regression, XGBoost, LSTM and a consensus forecast across 25 rolling-origin years.</p></div>
+      <div class="formula" data-r style="--d:140"><i>P</i>(strike | <i>x</i>, <i>t</i>) = <i>σ</i>(<i>f</i><sub>θ</sub>(<i>x</i>, ERA5))<small>Probabilistic 24, 48 and 72-hour province forecast</small></div>
+      <blockquote class="pull" data-r style="--d:260">ERA5 reduced 72-hour track error and produced physically consistent responses across every tested atmospheric variable.</blockquote>
+    </div>
+    <div class="case-fig">
+      <figure data-r>
+        <div class="fighead"><h3>25-year out-of-sample hindcast<span class="illus">Case study</span></h3></div>
+        <div class="forecast-chart" tabindex="0" role="img" aria-label="Track error forecast chart comparing consensus, ERA5 Transformer and CLIPER at 24, 48 and 72 hours">
+          <svg id="forecastGraph" viewBox="0 0 680 300" role="img" aria-label="Track forecast error comparison"></svg>
+        </div>
+        <div class="case-slideshow" data-case-slideshow tabindex="0" role="region" aria-label="Typhoon research key findings">
+          <div class="case-slide-track">
+            <article class="case-slide"><p class="eyebrow">Objective 01</p><strong>8,496 forecasts</strong><p>543 storms across five test blocks from 2000 to 2024.</p></article>
+            <article class="case-slide"><p class="eyebrow">Model 02</p><strong>ERA5 + Transformer</strong><p>Storm history and atmospheric context combined in a probabilistic multi-task model.</p></article>
+            <article class="case-slide"><p class="eyebrow">Result 03</p><strong>7 of 8 targets</strong><p>Track, intensity, strike and landfall targets were met; rapid intensification remained the one miss.</p></article>
+            <article class="case-slide"><p class="eyebrow">Finding 04</p><strong>0.978 strike AUC</strong><p>The 72-hour province strike model achieved strong separation, with 0.964 landfall AUC.</p></article>
+          </div>
+          <div class="case-slide-controls">
+            <button type="button" data-slide-prev aria-label="Previous finding">←</button>
+            <div class="case-slide-dots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span></div>
+            <button type="button" data-slide-next aria-label="Next finding">→</button>
+          </div>
+        </div>
+        <p class="caption">The pooled 2000–2024 test set contains 8,496 forecasts from 543 storms. The ERA5 Transformer met 7 of 8 fixed targets; rapid intensification remained the hardest task.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="services-section section-rule" id="services" data-fx-code="03" data-fx-name="Services" data-fx-shape="3">
+ <div class="services-pin">
+  <div class="wrap services-head" data-r>
+    <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Services</p>
+    <h2>Turn evidence into decisions.</h2>
+  </div>
+  <div class="services-rail">
+  <div class="services-gallery" data-services-gallery tabindex="0" role="region" aria-label="Services gallery">
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Research design</p>
+        <h3>Quantitative research</h3>
+        <p class="service-equation"><i>H</i><sub>1</sub> → <i>θ</i> → <i>P</i>(<i>H</i><sub>1</sub> | <i>data</i>)</p>
+        <p>Clear hypotheses, defensible estimands, and analysis plans built around the question that matters.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Study planning</p>
+        <h3>Sampling methods</h3>
+        <p class="service-equation"><i>n</i> = <i>Z</i><sup>2</sup><i>pq</i> / <i>E</i><sup>2</sup></p>
+        <p>Probability and non-probability sampling, sample size planning, weighting, and survey measurement.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Statistical modelling</p>
+        <h3>Advanced analysis</h3>
+        <p class="service-equation"><i>y</i> = <i>Xβ</i> + <i>ε</i>, <i>ε</i> ~ <i>N</i>(0, <i>σ</i><sup>2</sup><i>I</i>)</p>
+        <p>Regression, time series, survival analysis, causal inference, model validation, and uncertainty reporting.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Pattern discovery</p>
+        <h3>Multivariate analysis</h3>
+        <p class="service-equation"><i>Σ</i> = <i>VΛV</i><sup>ᵀ</sup></p>
+        <p>PCA, factor analysis, clustering, SEM, discriminant analysis, and dimensionality reduction.</p>
+      </div>
+    </article>
+    <article class="service-panel">
+      <div>
+        <p class="eyebrow">Predictive systems</p>
+        <h3>Machine learning &amp; AI</h3>
+        <p class="service-equation"><i>f</i><sub>θ</sub>(<i>x</i>) → <i>ŷ</i>, <i>θ</i> = argmin <i>L</i>(<i>θ</i>)</p>
+        <p>Interpretable ML, ensemble models, forecasting, text analysis, and responsible AI for real decisions.</p>
+      </div>
+    </article>
+  </div>
+  <div class="wrap services-progress" aria-hidden="true"><span></span></div>
+  </div>
+ </div>
+</section>
+
+
+<section class="wrap content-section section-rule" id="tools" data-fx-code="04" data-fx-name="Toolkit" data-fx-shape="4">
+  <div class="shead"><h2>Toolkit</h2></div>
+  <dl class="toolkit">
+    <div><dt>Statistical software</dt><dd class="tool-list">R, Python, SAS, SPSS, MATLAB</dd><dd>Modelling, inference, simulation</dd></div>
+    <div><dt>Data and automation</dt><dd class="tool-list">SQL, Excel, VBA, Office Scripts, Apps Script</dd><dd>Extraction, cleaning, automation</dd></div>
+    <div><dt>Reporting</dt><dd class="tool-list">Power BI, Tableau, Looker</dd><dd>Dashboards and recurring reports</dd></div>
+    <div><dt>Statistical methods</dt><dd class="tool-list">Survival, Time series, Inference, Regression, Machine learning, Econometrics</dd><dd>Cox, AFT, SARIMA, VECM, logistic and regularised regression, Fama–MacBeth</dd></div>
+    <div><dt>Model libraries</dt><dd class="tool-list">lavaan, psych, scikit-learn, XGBoost, TensorFlow, lifelines</dd><dd>SEM, factor models, machine learning</dd></div>
+  </dl>
+</section>
+<!-- METHOD -->
+<section class="wrap content-section section-rule" id="practice" data-fx-code="05" data-fx-name="How I work" data-fx-shape="4">
+  <div class="shead" data-r>
+    <div><h2>How I work</h2></div>
+    
+  </div>
+  <div class="method">
+    <div data-r><h3>Start from the question</h3><p>Before any test, the research question goes into one sentence, along with what result would change the conclusion.</p></div>
+    <div data-r style="--d:80"><h3>Check assumptions out loud</h3><p>Proportional hazards, stationarity, normality of residuals: tested and reported, not assumed. If one fails, the write-up says so.</p></div>
+    <div data-r style="--d:160"><h3>Beat the baseline first</h3><p>I compare each model with a simple baseline on held-out data.</p></div>
+    <div data-r style="--d:240"><h3>Explain it to whoever asked</h3><p>Effect sizes and intervals in plain language, with a clear line on what the result does not show.</p></div>
+  </div>
+</section>
+  </main>
+  <footer class="footer" id="contact" data-fx-code="06" data-fx-name="Contact" data-fx-shape="5">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow"><span class="red-mark" aria-hidden="true"></span> Contact</p>
+          <h2>Have a research question?</h2>
+          <a class="footer-email" href="mailto:arjohncaligonan@gmail.com">arjohncaligonan@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/calig-onan-arjohn-m-766b89302/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/JohnAnalytics0315" target="_blank" rel="noopener">GitHub</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="footer-note"><span>© 2026 Arjohn M. Calig-onan</span><span>Philippines · GMT+8</span></div>
+    </div>
+  </footer>
+</body>
+</html>
