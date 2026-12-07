@@ -800,6 +800,8 @@ main > section:not(.hero)::before {
   background: linear-gradient(180deg, transparent, rgba(3, 5, 10, .75) 45%);
   border-top: 1px solid var(--fx-line);
   padding-top: clamp(4.5rem, 9vw, 8rem);
+  overflow: hidden;
+  overflow: clip;
 }
 .footer .eyebrow { color: rgba(140, 236, 255, .78); }
 .footer-email {
