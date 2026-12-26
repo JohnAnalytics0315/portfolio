@@ -34,15 +34,15 @@
      ========================================================= */
   const PROJECTS = {
     airline: {
-      num: '01', title: 'U.S. Airline Delays', domain: 'Aviation · Operations',
+      num: '10', title: 'U.S. Airline Delays', domain: 'Aviation · Operations',
       span: 'BTS arrivals, Jun 2003 – Jan 2025',
       summary: 'Two decades of U.S. Bureau of Transportation Statistics arrival data, cleaned in Python and SQL, then modelled in Power BI to show where on-time performance slips: by year, delay cause, airport and carrier.',
-      highlights: ['7.55M flights in 2024, 78.1% on time against an 80% target', 'Delays split into carrier, weather, NAS, security and late-aircraft causes', 'Airport and carrier scorecards with year-on-year change'],
-      pages: ['Overview', 'Cover', 'Delay causes', 'Airports', 'Carriers'], reportPages: 5, measures: 49,
+      highlights: ['7.55M arrivals in 2024, 78.1% of them on time', 'October was the best month to fly at 86% on time; July was the worst at 68%', 'Late-arriving aircraft cause 41% of the 110.5M minutes lost'],
+      pages: ['Overview', 'Cover', 'Delay causes', 'Carriers'], reportPages: 5, measures: 30,
       tools: 'Python · SQL (SQLite) · Power BI · DAX'
     },
     dataco: {
-      num: '02', title: 'DataCo Supply Chain', domain: 'Supply chain · Logistics',
+      num: '09', title: 'DataCo Supply Chain', domain: 'Supply chain · Logistics',
       span: 'Jan 2015 – Jan 2018 · 180,519 order lines',
       summary: 'A six-page supply chain report on a star schema built from 180,519 order lines and 469,977 web page views. The headline: revenue holds at about $11M a year while late deliveries run above half of shipments.',
       highlights: ['$33.05M net sales, $3.97M profit and 65,752 orders', '57.3% of shipped order lines arrive late; First Class ships late every time', '1,488 suspected-fraud orders flagged, all paid by bank transfer'],
@@ -50,7 +50,7 @@
       tools: 'Power BI · DAX · Power Query · star schema'
     },
     finance: {
-      num: '03', title: 'Big Tech Financial Statements', domain: 'Corporate finance',
+      num: '08', title: 'Big Tech Financial Statements', domain: 'Corporate finance',
       span: '11 listed companies · 2009–2022',
       summary: 'Income statements for 11 listed companies, including Apple, Microsoft, Amazon and Nvidia, drawn as a Sankey from revenue to net income, with margin trends and company drill-downs.',
       highlights: ['$1.64T combined revenue in 2022, up 8.7%', 'Net income fell 14.1% to $274B, and Amazon accounts for most of the drop', 'Combined market value down 36% on 2021'],
@@ -58,7 +58,7 @@
       tools: 'Power BI · DAX'
     },
     hr: {
-      num: '04', title: 'IBM HR Attrition', domain: 'People analytics',
+      num: '07', title: 'IBM HR Attrition', domain: 'People analytics',
       span: '1,470 employees · IBM HR sample',
       summary: 'An attrition study on the IBM HR dataset: who leaves, when they leave, and how pay, overtime and satisfaction differ for the people who stay.',
       highlights: ['16.1% attrition: 237 of 1,470 employees left', 'Ages 18–24 leave at 39.2%; sales representatives at 39.8%', '28.3% of employees work overtime'],
@@ -66,7 +66,7 @@
       tools: 'Power BI · DAX'
     },
     olist: {
-      num: '05', title: 'Olist E-commerce', domain: 'Retail · Marketplace',
+      num: '06', title: 'Olist E-commerce', domain: 'Retail · Marketplace',
       span: 'Sep 2016 – Oct 2018 · 9 linked tables',
       summary: 'Brazilian marketplace data from nine linked tables (orders, items, payments, reviews, sellers and geolocation), presented in a dark gold theme I designed and exported as a reusable theme file.',
       highlights: ['R$13.59M revenue across 99,441 orders', '93.2% on-time delivery and an average review of 4.09 / 5', 'Only 3.1% of 96,096 customers ordered more than once'],
@@ -74,7 +74,7 @@
       tools: 'Power BI · DAX · custom theme JSON'
     },
     procurement: {
-      num: '06', title: 'UK Public Procurement', domain: 'Public sector · Spend',
+      num: '05', title: 'UK Public Procurement', domain: 'Public sector · Spend',
       span: 'Contracts Finder, 2014–2025 · 695 MB',
       summary: 'A 695 MB Contracts Finder extract of UK government contract awards, turned into a four-page view of buyers, suppliers, regional supply flows and how competitive each award was.',
       highlights: ['60.6K contracts awarded in 2024 by 2,534 public buyers', '13.6% of awards made directly, with no competition', '65% of awards go to a supplier in another region'],
@@ -82,12 +82,39 @@
       tools: 'Power BI · DAX · Power Query'
     },
     realestate: {
-      num: '07', title: 'USA Housing Market', domain: 'Real estate',
+      num: '04', title: 'USA Housing Market', domain: 'Real estate',
       span: '2,226,382 listings · 54 states & territories',
       summary: 'Realtor listings across the United States, with pages for pricing, locations, individual listings and market trends.',
-      highlights: ['$1.16T in listed value; median price $325,000', '36% sell-through: 812,009 of 2,226,382 listings sold', '$285 median price per square foot, ranked by state'],
-      pages: ['Overview', 'Pricing', 'Locations', 'Listings', 'Trends'], reportPages: 5, measures: 76,
+      highlights: ['$1.16T in listed value; median price $325,000', '36% sell-through: 812,009 of 2,226,382 listings sold', 'State medians run from $140K in Alaska to $669K in California'],
+      pages: ['Overview', 'Pricing', 'Locations', 'Listings', 'Trends'], reportPages: 5, measures: 97,
       tools: 'Power BI · DAX'
+    },
+    nba: {
+      num: '03', title: 'NBA Playoff Forecast', domain: 'Sports analytics',
+      span: 'ESPN results to 23 Dec 2026 · 25 seasons',
+      summary: 'A forecast of which teams will make the NBA playoffs. Python rates every team, allows for missing players and plays the rest of the season 20,000 times; GitHub Actions repeats it daily and Power BI shows the result.',
+      highlights: ['78.2% of calls correct after 10 games, against 69.7% for picking the current top 8', 'Tested on 11 past seasons using only what was known at the time', 'From about 40 games the standings are just as accurate, and the report says so'],
+      pages: ['Playoff picture', 'Season in context', 'Team trend', 'Model'], reportPages: 4, measures: 77,
+      tools: 'Python · scikit-learn · GitHub Actions · Power BI · DAX',
+      repo: 'https://github.com/JohnAnalytics0315/NBA-Playoff-Forecast'
+    },
+    crypto: {
+      num: '02', title: 'Crypto Market Risk Tracker', domain: 'Crypto · Market risk',
+      span: '10 coins · 12 months to 24 Dec 2026',
+      summary: 'A daily pipeline, a tested forecasting model and a four-page report on ten large cryptocurrencies, built around one question: did taking more risk pay off?',
+      highlights: ['Eight of ten coins lost value; their combined worth fell 44% to $1.39T', 'LSTM volatility forecast with 15.8% lower error than a simple guess on unseen data', 'No model beat “same price as today”, so the report shows a tested price range instead'],
+      pages: ['Overview', 'Coin', 'Risk', 'Forecast'], reportPages: 4, measures: 46,
+      tools: 'Python · SQLite · PyTorch · Power BI · DAX · Deneb',
+      repo: 'https://github.com/JohnAnalytics0315/crypto-market-risk-tracker'
+    },
+    marketing: {
+      num: '01', title: 'Customer & Marketing Intelligence', domain: 'Retail · Marketing',
+      span: 'UCI Online Retail II · Dec 2009 – Dec 2011',
+      summary: 'More than a million online retail transactions, cleaned and segmented in Python, then presented as five pages on sales, markets, customer segments, retention and who to focus on next.',
+      highlights: ['Champions are 20.2% of customers and bring in 73.6% of revenue', '72.4% of customers order again, after a median of 57 days', '1,447 At Risk customers, who spent £2.67M over two years, ranked for win-back'],
+      pages: ['Overview', 'Markets', 'Customers', 'Retention', 'Next year'], reportPages: 5, measures: 47,
+      tools: 'Python · scikit-learn · Power BI · DAX · Power Query',
+      repo: 'https://github.com/JohnAnalytics0315/E-Commerce-Customer-Intelligence-Marketing-Performance-Analysis'
     }
   };
 
@@ -672,10 +699,11 @@
   const RED = '#ff3a41';
   const LABELS = {
     survival: 'S(t) · Kaplan–Meier vs Cox',
-    forecast: 'SARIMA · 95% interval',
+    forecast: 'SARIMA + VECM · 12-month forecast',
     clusters: 'k-means · RFM segments',
     finance: 'Implied volatility · SVI',
-    typhoon: 'Track forecast · 72 h cone'
+    typhoon: 'Track forecast · 72 h cone',
+    mri: 'SegResNet · tumour regions'
   };
 
   function linePath(ctx, pts, stroke, fill, width = 1) {
@@ -701,9 +729,10 @@
       const base = x => 128 - (x - 280) * .075 + Math.sin(x / 35) * 18 + Math.sin(x / 12) * 5;
       const hist = Array.from({length: 63}, (_, i) => [i * 6, base(i * 6)]);
       const fut = Array.from({length: 44}, (_, i) => [372 + i * 5, base(372 + i * 5)]);
-      const arc = n => fut.map(([x, y]) => [x, y + n * (9 + (x - 372) / 7)]);
-      linePath(ctx, [...arc(1), ...arc(-1).reverse()], null, 'rgba(227,20,28,.1)');
-      linePath(ctx, [...arc(.52), ...arc(-.52).reverse()], null, 'rgba(227,20,28,.18)');
+      // The two models either side of their average, which is the final forecast
+      const model = n => fut.map(([x, y]) => [x, y + n * Math.min(16, (x - 372) / 5)]);
+      linePath(ctx, model(-1), 'rgba(255,255,255,.4)', null, 1.2);
+      linePath(ctx, model(1), 'rgba(255,255,255,.4)', null, 1.2);
       linePath(ctx, hist, 'rgba(255,255,255,.7)', null, 1.6);
       ctx.setLineDash([5, 4]);
       linePath(ctx, [[372, 50], [372, 214]], 'rgba(255,58,65,.4)');
@@ -754,6 +783,25 @@
       const [ex, ey] = fc[fc.length - 1];
       ctx.strokeStyle = RED; ctx.lineWidth = 1.5;
       for (let r = 6; r <= 14; r += 8) { ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.stroke(); }
+    },
+    mri: ctx => {
+      // Three slices through a brain, with nested whole-tumour, core and enhancing outlines
+      const blob = (cx, cy, rx, ry, wobble, phase) => Array.from({length: 73}, (_, i) => {
+        const a = i / 72 * Math.PI * 2;
+        const r = 1 + wobble * (Math.sin(a * 3 + phase) + .6 * Math.sin(a * 5 - phase));
+        return [cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r];
+      });
+      [[118, .82], [306, 1], [494, .7]].forEach(([cx, size], k) => {
+        const cy = 134;
+        linePath(ctx, blob(cx, cy, 84, 76, .008, k), 'rgba(255,255,255,.55)', 'rgba(255,255,255,.04)', 1.6);
+        linePath(ctx, blob(cx, cy, 74, 66, .028, k + 1), 'rgba(255,255,255,.22)', 'rgba(255,255,255,.04)', 1.1);
+        linePath(ctx, [[cx, cy - 64], [cx - 2, cy - 20], [cx + 2, cy + 20], [cx, cy + 64]], 'rgba(255,255,255,.25)');
+        [-1, 1].forEach(s => linePath(ctx, blob(cx + s * 13, cy, 6, 21, .06, s), 'rgba(255,255,255,.3)', 'rgba(0,0,0,.5)'));
+        const tx = cx + 38, ty = cy - 16;
+        linePath(ctx, blob(tx, ty, 28 * size, 25 * size, .07, k), 'rgba(255,255,255,.8)', 'rgba(227,20,28,.2)', 1.2);
+        linePath(ctx, blob(tx, ty, 18 * size, 16 * size, .08, k + 2), 'rgba(255,208,210,.8)', 'rgba(227,20,28,.35)', 1.1);
+        glowOn(ctx); linePath(ctx, blob(tx, ty, 10 * size, 9 * size, .1, k + 4), RED, null, 2.2); glowOff(ctx);
+      });
     }
   };
 
@@ -1123,7 +1171,7 @@
       num: $('[data-v-num]', viewer), domain: $('[data-v-domain]', viewer), title: $('[data-v-title]', viewer),
       summary: $('[data-v-summary]', viewer), highlights: $('[data-v-highlights]', viewer),
       pages: $('[data-v-pages]', viewer), measures: $('[data-v-measures]', viewer), span: $('[data-v-span]', viewer),
-      tools: $('[data-v-tools]', viewer), image: $('[data-v-image]', viewer), tabs: $('[data-v-tabs]', viewer),
+      tools: $('[data-v-tools]', viewer), repo: $('[data-v-repo]', viewer), image: $('[data-v-image]', viewer), tabs: $('[data-v-tabs]', viewer),
       prev: $('[data-v-prev]', viewer), next: $('[data-v-next]', viewer), frame: $('.viewer-frame', viewer),
       close: $('.viewer-close', viewer)
     };
@@ -1179,6 +1227,9 @@
       v.measures.textContent = String(project.measures);
       v.span.textContent = project.span;
       v.tools.textContent = project.tools;
+      v.repo.hidden = !project.repo;
+      if (project.repo) v.repo.href = project.repo;
+      else v.repo.removeAttribute('href');
       v.tabs.innerHTML = '';
       project.pages.forEach((label, i) => {
         const li = document.createElement('li');
